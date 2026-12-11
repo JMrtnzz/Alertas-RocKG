@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1">
+  <title>RocKG — Seguidor</title>
+  <link rel="stylesheet" href="../../botrix/follow/css.css">
+  <style>
+    /* Solo para la preview: fondo que imita un juego en pantalla */
+    .preview-fondo {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 80px 80px,
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 80px 80px,
+        radial-gradient(ellipse at 70% 85%, #2b3a55 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 90%, #3b2a1e 0%, transparent 50%),
+        linear-gradient(180deg, #1a2333 0%, #10141c 60%, #0a0c10 100%);
+    }
+    .preview-fondo::after {
+      content: 'TU JUEGO AQUÍ · clic para repetir';
+      position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%);
+      font: italic 34px 'Bebas Neue', Anton, Impact, sans-serif; letter-spacing: 8px;
+      color: rgba(255,255,255,.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-fondo"></div>
+  <div id="alerts">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:ital,wght@0,700;0,800;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
+    <div class="container rockg-alert rockg-alert--follow side-view " data-rockg-tipo="follow">
+      <div class="rockg-fx rockg-fx--back" aria-hidden="true">
+        <div class="rockg-vignette"></div>
+        <div class="rockg-glowfield"></div>
+        <div class="rockg-rays"></div>
+      </div>
+      <div class="rockg-stage">
+        <svg class="rockg-burst rockg-burst--izq" viewBox="-260 -260 520 520" aria-hidden="true"><polygon points="194.3,-11.7 49.5,11.0 165.0,95.9 45.7,40.7 101.7,146.3 26.0,62.1 30.7,185.5 -9.2,69.5 -54.1,148.9 -36.6,57.1 -155.3,134.5 -49.0,25.9 -221.6,60.1 -54.3,3.2 -214.4,-54.9 -53.9,-24.4 -145.0,-141.0 -39.3,-51.4 -55.1,-173.5 -3.6,-49.9 33.8,-228.3 22.9,-51.9 123.0,-194.3 53.1,-42.1 209.7,-94.5 54.2,-13.8" fill="#060606" stroke="#ff1a1a" stroke-width="3" stroke-linejoin="miter"/><polygon points="194.3,-11.7 49.5,11.0 165.0,95.9 45.7,40.7 101.7,146.3 26.0,62.1 30.7,185.5 -9.2,69.5 -54.1,148.9 -36.6,57.1 -155.3,134.5 -49.0,25.9 -221.6,60.1 -54.3,3.2 -214.4,-54.9 -53.9,-24.4 -145.0,-141.0 -39.3,-51.4 -55.1,-173.5 -3.6,-49.9 33.8,-228.3 22.9,-51.9 123.0,-194.3 53.1,-42.1 209.7,-94.5 54.2,-13.8" fill="#c9ccd6" transform="scale(.94)"/><polygon points="139.2,-8.4 43.7,11.3 163.1,87.9 32.0,30.8 104.6,141.5 14.5,44.7 10.5,159.4 -8.9,49.9 -37.2,115.2 -26.7,35.0 -104.2,92.0 -49.0,24.9 -143.2,40.2 -55.4,-1.0 -155.1,-38.0 -48.5,-24.6 -130.3,-121.8 -34.5,-46.9 -58.5,-148.1 -4.1,-51.4 18.8,-163.8 15.3,-48.9 79.5,-108.7 43.2,-39.5 161.9,-75.1 50.9,-10.6" fill="#f2f3f7"/><polygon points="69.3,-4.2 28.1,6.9 61.9,42.9 22.7,24.0 37.5,77.3 6.3,34.9 -21.4,107.7 -15.3,35.9 -44.0,55.9 -30.8,21.4 -83.8,29.9 -33.5,1.5 -95.4,-25.6 -33.4,-19.8 -66.9,-86.9 -12.5,-30.6 -11.4,-67.4 6.7,-40.9 26.3,-64.0 27.1,-29.2 82.3,-47.1 28.6,-9.0" fill="#ffffff"/></svg>
+        <svg class="rockg-burst rockg-burst--der" viewBox="-260 -260 520 520" aria-hidden="true"><polygon points="231.0,-13.9 54.7,16.4 164.3,85.0 50.6,43.4 88.0,134.3 20.3,47.0 25.3,148.1 -7.4,58.1 -60.4,161.4 -38.6,61.8 -173.1,168.6 -63.7,37.6 -173.1,41.8 -73.5,-1.5 -180.2,-34.5 -46.5,-23.7 -138.8,-126.3 -36.4,-50.7 -90.6,-226.1 -5.9,-64.1 16.0,-198.7 28.6,-64.6 97.5,-127.9 48.3,-44.8 195.6,-90.7 68.1,-19.2" fill="#060606" stroke="#ff1a1a" stroke-width="3" stroke-linejoin="miter"/><polygon points="231.0,-13.9 54.7,16.4 164.3,85.0 50.6,43.4 88.0,134.3 20.3,47.0 25.3,148.1 -7.4,58.1 -60.4,161.4 -38.6,61.8 -173.1,168.6 -63.7,37.6 -173.1,41.8 -73.5,-1.5 -180.2,-34.5 -46.5,-23.7 -138.8,-126.3 -36.4,-50.7 -90.6,-226.1 -5.9,-64.1 16.0,-198.7 28.6,-64.6 97.5,-127.9 48.3,-44.8 195.6,-90.7 68.1,-19.2" fill="#9c0000" transform="scale(.94)"/><polygon points="168.5,-10.1 49.2,10.3 163.0,77.7 35.8,33.2 92.7,132.8 17.3,51.1 9.2,129.2 -7.1,40.8 -41.8,125.4 -28.8,38.6 -119.2,118.3 -43.3,24.8 -181.9,45.7 -50.8,1.2 -123.7,-38.1 -42.4,-24.1 -125.5,-109.8 -32.0,-46.4 -41.6,-121.6 -4.3,-42.8 23.4,-137.8 12.7,-40.5 89.8,-131.6 43.7,-36.6 150.6,-71.9 42.8,-10.0" fill="#e00b0b"/><polygon points="91.3,-5.5 31.0,10.1 61.0,37.9 22.1,28.6 31.1,68.7 7.7,39.8 -16.5,85.5 -12.5,29.8 -49.7,61.9 -32.9,23.4 -106.3,30.7 -29.9,-0.9 -65.0,-19.4 -29.0,-20.5 -57.2,-65.6 -12.9,-26.0 -23.8,-117.2 7.7,-39.4 44.9,-96.2 22.5,-25.2 63.3,-42.1 36.3,-11.4" fill="#ff5a5a"/></svg>
+        <svg class="rockg-zap rockg-zap--izq" viewBox="-10 -10 150 270" aria-hidden="true"><g transform="translate(34,26) scale(.78)"><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#060606" stroke="#060606" stroke-width="12.5" stroke-linejoin="round"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#d9dbe3"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 46.8,165.0 72.8,50.0 91.0,0.0" fill="#ffffff"/><polygon points="28.6,250.0 119.6,100.0 75.4,100.0 65.0,130.0 96.2,125.0" fill="#8e919e"/></g><g><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#060606" stroke="#060606" stroke-width="12.5" stroke-linejoin="round"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#ff1e1e"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 46.8,165.0 72.8,50.0 91.0,0.0" fill="#ff7a7a"/><polygon points="28.6,250.0 119.6,100.0 75.4,100.0 65.0,130.0 96.2,125.0" fill="#9c0000"/></g></svg>
+        <svg class="rockg-zap rockg-zap--der" viewBox="-10 -10 150 270" aria-hidden="true"><g transform="translate(34,26) scale(.78)"><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#060606" stroke="#060606" stroke-width="12.5" stroke-linejoin="round"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#d9dbe3"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 46.8,165.0 72.8,50.0 91.0,0.0" fill="#ffffff"/><polygon points="28.6,250.0 119.6,100.0 75.4,100.0 65.0,130.0 96.2,125.0" fill="#8e919e"/></g><g><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#060606" stroke="#060606" stroke-width="12.5" stroke-linejoin="round"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#ff1e1e"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 46.8,165.0 72.8,50.0 91.0,0.0" fill="#ff7a7a"/><polygon points="28.6,250.0 119.6,100.0 75.4,100.0 65.0,130.0 96.2,125.0" fill="#9c0000"/></g></svg>
+        <div class="rockg-shake">
+          <svg class="rockg-brk rockg-brk--tl" viewBox="0 0 120 120" aria-hidden="true"><path d="M3,112 V40 L40,3 H112"/></svg>
+          <svg class="rockg-brk rockg-brk--br" viewBox="0 0 120 120" aria-hidden="true"><path d="M117,8 V80 L80,117 H8"/></svg>
+          <span class="rockg-hz"></span>
+          <svg class="rockg-boltico" viewBox="-10 -10 150 270" aria-hidden="true"><g transform="translate(34,26) scale(.78)"><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#060606" stroke="#060606" stroke-width="12.5" stroke-linejoin="round"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#d9dbe3"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 46.8,165.0 72.8,50.0 91.0,0.0" fill="#ffffff"/><polygon points="28.6,250.0 119.6,100.0 75.4,100.0 65.0,130.0 96.2,125.0" fill="#8e919e"/></g><g><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#060606" stroke="#060606" stroke-width="12.5" stroke-linejoin="round"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 28.6,250.0 119.6,100.0 75.4,100.0 114.4,0.0" fill="#ff1e1e"/><polygon points="72.8,0.0 10.4,140.0 52.0,140.0 46.8,165.0 72.8,50.0 91.0,0.0" fill="#ff7a7a"/><polygon points="28.6,250.0 119.6,100.0 75.4,100.0 65.0,130.0 96.2,125.0" fill="#9c0000"/></g></svg>
+          <div class="rockg-frame">
+            <span class="rockg-bar"></span>
+            <div class="alert-media-container rockg-media">
+              <div class="alert-media"><img src="../../assets/RockLove.png" alt=""></div>
+              <img class="rockg-emblema" alt="">
+            </div>
+            <div class="alert-text-container rockg-text-wrap">
+              <div class="alert-text">
+                <div id="alert-message">
+                  <div class="rockg-head"><svg class="rockg-logo" viewBox="0 0 551.3 462.5" aria-hidden="true"><polygon points="0.0,256.6 244.1,462.5 391.0,336.2 281.6,248.4 187.8,248.4 289.0,338.2 244.3,376.2 101.3,256.6 183.0,187.8 306.0,187.8 438.3,297.5 486.6,257.2 367.3,155.5 551.3,0.0 2.6,0.0 70.6,64.0 375.6,64.0 306.0,123.0 160.8,123.0" fill="#ffffff"/></svg><span class="rockg-micro"><i></i>// NUEVO EN LA FAMILIA</span><span class="rockg-tier-badge"></span></div>
+                  <h3 id="line1" class="rockg-line1"><b>¡NUEVO SEGUIDOR!</b></h3>
+                  <span id="line2" class="rockg-line2 ">SuperFan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="rockg-barcode"></span>
+        </div>
+      </div>
+      <div class="rockg-fx rockg-fx--front" aria-hidden="true">
+        <svg class="rockg-bolts" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="rockg-particles"></div>
+      </div>
+    </div>
+  </div>
+  <script>window.ROCKG_EMBLEMAS = '../../assets/emblemas/';</script>
+  <script src="../../botrix/follow/js.js"></script>
+  <script>document.addEventListener('click', function () { location.reload(); });</script>
+</body>
+</html>

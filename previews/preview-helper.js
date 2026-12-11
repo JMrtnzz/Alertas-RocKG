@@ -1,19 +1,18 @@
+// Galería de previews RocKG: escala cada iframe 1920x1080 a su recuadro y permite repetir.
 (function () {
-  if (location.search.indexOf('embed') !== -1) {
-    document.documentElement.classList.add('preview-embed');
+  function escalar() {
+    var pantallas = document.querySelectorAll('.pv-screen');
+    for (var i = 0; i !== pantallas.length; i += 1) {
+      var f = pantallas[i].querySelector('iframe');
+      if (f) f.style.transform = 'scale(' + (pantallas[i].clientWidth / 1920) + ')';
+    }
   }
-
-  function replayAlert(container) {
-    var alert = container.querySelector('.container.rockg-alert');
-    if (!alert) return;
-    var clone = alert.cloneNode(true);
-    alert.parentNode.replaceChild(clone, alert);
-  }
-
+  window.addEventListener('resize', escalar);
+  escalar();
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.replay-btn');
-    if (!btn) return;
-    var stage = btn.closest('.preview-stage, .cyber-section');
-    if (stage) replayAlert(stage);
+    var b = e.target.closest('[data-replay]');
+    if (!b) return;
+    var f = b.closest('.pv-card').querySelector('iframe');
+    if (f) f.src = f.src;
   });
 })();

@@ -1,521 +1,1075 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:ital,wght@0,700;0,800;1,700;1,800;1,900&display=swap');
 
-*, *::before, *::after { box-sizing: border-box !important; }
+/* =========================================================
+   RocKG 2026 · Alertas para Botrix · Fuente OBS 1920×1080
+   Generado por scripts/build-alerts.mjs (scripts/lib/estilos.mjs)
+   ========================================================= */
 
-html, body {
-  background: transparent !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  width: 100% !important;
-  height: 100% !important;
+*, *::before, *::after {
+  box-sizing: border-box !important;
 }
 
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+/* ---------- lienzo ---------- */
 .container.rockg-alert {
-  --rock-red: #FF0000;
-  --rock-black: #0A0A0A;
-  --rock-white: #FFFFFF;
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 130px !important;
-  padding: 10px 16px !important;
-  margin: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  font-family: 'Montserrat', 'Arial Black', sans-serif !important;
-  overflow: hidden !important;
-  float: none !important;
-}
-
-.container.rockg-alert .alert-media-container,
-.container.rockg-alert .alert-text-container,
-.container.rockg-alert .alert-text {
-  float: none !important;
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  transform: none !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+  --acc-rgb: 255 26 26;
+  --acc: rgb(var(--acc-rgb));
+  --tinta: #ffffff;
+  --disp: 'Bebas Neue', 'Anton', Impact, Haettenschweiler, 'Arial Black', sans-serif;
+  --ui: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --cy: 175px;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-height: none !important;
+  max-width: none !important;
+  display: block !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-family: 'Montserrat', 'Arial Black', sans-serif !important;
+  float: none !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  color: #ffffff !important;
+  font-family: var(--ui) !important;
 }
 
+/* ---------- capas de efectos ---------- */
+.container.rockg-alert .rockg-fx {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.container.rockg-alert .rockg-fx--back { z-index: 1 !important; }
+.container.rockg-alert .rockg-fx--front { z-index: 5 !important; }
+
+.container.rockg-alert .rockg-vignette,
+.container.rockg-alert .rockg-glowfield,
+.container.rockg-alert .rockg-rays {
+  display: none !important;
+  position: absolute !important;
+  pointer-events: none !important;
+}
+
+.container.rockg-alert .rockg-glowfield {
+  left: 50% !important;
+  top: var(--cy) !important;
+  width: 1600px !important;
+  height: 760px !important;
+  margin: -380px 0 0 -800px !important;
+  background-image: radial-gradient(ellipse at center, rgb(var(--acc-rgb) / 0.4) 0%, rgb(var(--acc-rgb) / 0.13) 34%, rgb(var(--acc-rgb) / 0) 68%) !important;
+  animation: rockgAparecer 0.6s ease-out 0.1s both, rockgRespirar 2.6s ease-in-out 0.8s infinite !important;
+}
+
+.container.rockg-alert .rockg-rays {
+  --rays-a: 0.42;
+  left: 50% !important;
+  top: var(--cy) !important;
+  width: 2100px !important;
+  height: 2100px !important;
+  margin: -1050px 0 0 -1050px !important;
+  animation: rockgRayosEntrar 1.1s cubic-bezier(0.2, 0.9, 0.3, 1) 0.15s both !important;
+}
+
+.container.rockg-alert .rockg-rays::before,
+.container.rockg-alert .rockg-rays::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.9) 12%, rgb(0 0 0 / 0.4) 30%, rgb(0 0 0 / 0) 50%) !important;
+  mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.9) 12%, rgb(0 0 0 / 0.4) 30%, rgb(0 0 0 / 0) 50%) !important;
+}
+
+.container.rockg-alert .rockg-rays::before {
+  background-image: repeating-conic-gradient(from 0deg, rgb(var(--acc-rgb) / 0) 0deg 5deg, rgb(var(--acc-rgb) / var(--rays-a)) 8deg 10deg, rgb(var(--acc-rgb) / 0) 13deg 18deg) !important;
+  animation: rockgGirar 30s linear infinite !important;
+}
+
+.container.rockg-alert .rockg-rays::after {
+  display: none !important;
+  background-image: repeating-conic-gradient(from 4deg, rgb(255 255 255 / 0) 0deg 13deg, rgb(255 255 255 / 0.3) 14.5deg 15.5deg, rgb(255 255 255 / 0) 17deg 30deg) !important;
+  animation: rockgGirarAtras 44s linear infinite !important;
+}
+
+.container.rockg-alert .rockg-vignette {
+  --vig-a: 0.2;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-image: radial-gradient(ellipse 75% 85% at 50% 30%, rgb(var(--acc-rgb) / 0) 55%, rgb(var(--acc-rgb) / var(--vig-a)) 100%) !important;
+  animation: rockgAparecer 0.5s ease-out both, rockgRespirar 1.8s ease-in-out 0.6s infinite !important;
+}
+
+.container.rockg-alert.rockg-lvl-1 .rockg-glowfield,
+.container.rockg-alert.rockg-lvl-2 .rockg-glowfield,
+.container.rockg-alert.rockg-lvl-3 .rockg-glowfield,
+.container.rockg-alert.rockg-lvl-1 .rockg-rays,
+.container.rockg-alert.rockg-lvl-2 .rockg-rays,
+.container.rockg-alert.rockg-lvl-3 .rockg-rays,
+.container.rockg-alert.rockg-lvl-2 .rockg-vignette,
+.container.rockg-alert.rockg-lvl-3 .rockg-vignette {
+  display: block !important;
+}
+
+.container.rockg-alert.rockg-lvl-2 .rockg-rays { --rays-a: 0.55; }
+.container.rockg-alert.rockg-lvl-3 .rockg-rays { --rays-a: 0.66; }
+.container.rockg-alert.rockg-lvl-3 .rockg-rays::after { display: block !important; }
+.container.rockg-alert.rockg-lvl-2 .rockg-vignette { --vig-a: 0.14; }
+.container.rockg-alert.rockg-lvl-3 .rockg-vignette { --vig-a: 0.32; }
+
+/* relámpagos: tres capas como en las escenas del canal */
+.container.rockg-alert .rockg-bolts {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 0 10px rgb(var(--acc-rgb) / 0.9));
+}
+
+.container.rockg-alert .rockg-bolt {
+  animation: rockgRelampago 0.7s steps(1, end) both !important;
+}
+
+.container.rockg-alert .rockg-bolt-glow,
+.container.rockg-alert .rockg-bolt-mid,
+.container.rockg-alert .rockg-bolt-core {
+  fill: none !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: bevel !important;
+}
+
+.container.rockg-alert .rockg-bolt-glow { stroke: rgb(var(--acc-rgb) / 0.5) !important; }
+.container.rockg-alert .rockg-bolt-mid { stroke: #ff5a5a !important; }
+.container.rockg-alert .rockg-bolt-core { stroke: #ffffff !important; }
+
+.container.rockg-alert .rockg-flash {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  background-image: radial-gradient(ellipse at 50% var(--cy), #ffffff 0%, rgb(var(--acc-rgb) / 0.85) 30%, rgb(var(--acc-rgb) / 0.3) 100%) !important;
+  opacity: 0;
+  animation: rockgDestello 0.55s ease-out both !important;
+}
+
+/* partículas */
+.container.rockg-alert .rockg-particles {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.container.rockg-alert .rockg-p {
+  position: absolute !important;
+  display: block !important;
+  width: var(--s) !important;
+  height: var(--s) !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: var(--c) !important;
+  box-shadow: 0 0 8px var(--c), 0 0 18px var(--c) !important;
+  pointer-events: none !important;
+  will-change: transform, opacity;
+  animation-fill-mode: both !important;
+  animation-iteration-count: 1 !important;
+}
+
+.container.rockg-alert .rockg-p--chispa {
+  animation-name: rockgChispa !important;
+  animation-timing-function: cubic-bezier(0.12, 0.75, 0.3, 1) !important;
+}
+
+.container.rockg-alert .rockg-p--lluvia {
+  width: 3px !important;
+  height: calc(var(--s) * 7) !important;
+  border-radius: 3px !important;
+  animation-name: rockgLluvia !important;
+  animation-timing-function: linear !important;
+}
+
+/* confeti: fragmentos angulares, como los cristales del banner */
+.container.rockg-alert .rockg-p--confeti {
+  width: 14px !important;
+  height: 9px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  clip-path: polygon(0 0, 100% 30%, 70% 100%);
+  animation-name: rockgConfeti !important;
+  animation-timing-function: cubic-bezier(0.3, 0.15, 0.6, 1) !important;
+}
+
+/* ---------- escenario de la tarjeta ---------- */
+.container.rockg-alert .rockg-stage {
+  position: absolute !important;
+  z-index: 3 !important;
+  top: 64px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 1040px !important;
+  margin: 0 auto !important;
+  animation: rockgCaer 0.75s cubic-bezier(0.2, 0.85, 0.3, 1) both !important;
+}
+
+.container.rockg-alert .rockg-shake {
+  position: relative !important;
+  z-index: 2 !important;
+  filter: drop-shadow(0 0 18px rgb(var(--acc-rgb) / 0.55)) drop-shadow(0 14px 26px rgb(0 0 0 / 0.7));
+}
+
+.container.rockg-alert .rockg-shake.rockg-golpe {
+  animation: rockgGolpe 0.38s linear both !important;
+}
+
+.container.rockg-alert .rockg-shake.rockg-golpe--fuerte {
+  animation: rockgGolpeFuerte 0.5s linear both !important;
+}
+
+/* esquinas HUD blancas */
+.container.rockg-alert .rockg-brk {
+  position: absolute !important;
+  z-index: 3 !important;
+  display: block !important;
+  width: 92px !important;
+  height: 92px !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+
+.container.rockg-alert .rockg-brk path {
+  fill: none !important;
+  stroke: #ffffff !important;
+  stroke-width: 5 !important;
+}
+
+.container.rockg-alert .rockg-brk--tl {
+  top: -22px !important;
+  left: -22px !important;
+  animation: rockgEsquinaA 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) 0.35s both !important;
+}
+
+.container.rockg-alert .rockg-brk--br {
+  bottom: -22px !important;
+  right: -22px !important;
+  animation: rockgEsquinaB 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) 0.35s both !important;
+}
+
+/* franjas de peligro */
+.container.rockg-alert .rockg-hz {
+  position: absolute !important;
+  z-index: 3 !important;
+  top: -20px !important;
+  right: 150px !important;
+  width: 238px !important;
+  height: 14px !important;
+  background-image: repeating-linear-gradient(115deg, rgb(var(--acc-rgb) / 1) 0 14px, #0a0a0a 14px 28px) !important;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  animation: rockgAparecer 0.3s ease-out 0.5s both, rockgParpadeo 1.2s steps(2, end) 1s infinite !important;
+}
+
+/* código de barras */
+.container.rockg-alert .rockg-barcode {
+  position: absolute !important;
+  z-index: 3 !important;
+  left: 46px !important;
+  bottom: -30px !important;
+  width: 300px !important;
+  height: 14px !important;
+  opacity: 0.8;
+  background-image: repeating-linear-gradient(90deg, #ffffff 0 3px, rgb(255 255 255 / 0) 3px 8px, #ffffff 8px 10px, rgb(255 255 255 / 0) 10px 14px, #ffffff 14px 21px, rgb(255 255 255 / 0) 21px 25px) !important;
+  animation: rockgAparecer 0.4s ease-out 0.6s both !important;
+}
+
+/* rayo 3D de la marca */
+.container.rockg-alert .rockg-boltico {
+  position: absolute !important;
+  z-index: 4 !important;
+  top: -78px !important;
+  right: -40px !important;
+  width: 104px !important;
+  height: 186px !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 0 14px rgb(255 30 30 / 0.9));
+  animation: rockgRayoEntra 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s both, rockgRayoFlota 4s ease-in-out 1s infinite, rockgRayoFalla 7s linear 1s infinite !important;
+}
+
+/* ---------- tarjeta ---------- */
 .container.rockg-alert .rockg-frame {
   position: relative !important;
+  isolation: isolate !important;
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 22px !important;
+  gap: 38px !important;
+  min-height: 250px !important;
   width: 100% !important;
-  max-width: 560px !important;
-  padding: 16px 24px 16px 20px !important;
-  background:
-    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 0, 0, 0.025) 2px, rgba(255, 0, 0, 0.025) 4px),
-    radial-gradient(ellipse at 10% 80%, rgba(255, 0, 0, 0.08) 0%, transparent 50%),
-    linear-gradient(135deg, #141414 0%, #0A0A0A 100%) !important;
-  border: 2px solid var(--rock-red) !important;
-  border-radius: 2px !important;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)) !important;
-  box-shadow: 0 0 24px rgba(255, 0, 0, 0.4), inset 0 0 30px rgba(255, 0, 0, 0.03) !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 30px 64px 30px 40px !important;
+  float: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   overflow: hidden !important;
-  animation:
-    rockgKicksFrameIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both,
-    rockgBorderPulse 2s ease-in-out 0.65s infinite;
+  background-image: linear-gradient(100deg, rgb(var(--acc-rgb) / 1) 0%, rgb(var(--acc-rgb) / 1) 44%, #ffffff 50%, rgb(var(--acc-rgb) / 1) 56%, rgb(var(--acc-rgb) / 1) 100%) !important;
+  background-size: 400% 100% !important;
+  background-position: 120% 0;
+  clip-path: polygon(26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%, 0 26px);
+  animation: rockgBorde 5.5s linear 0.8s infinite !important;
 }
 
 .container.rockg-alert .rockg-frame::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: var(--rock-red);
-  box-shadow: 0 0 12px rgba(255, 0, 0, 0.8);
-  animation: rockgKicksBar 1.2s ease-in-out infinite;
+  content: '' !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  top: 3px !important;
+  left: 3px !important;
+  right: 3px !important;
+  bottom: 3px !important;
+  clip-path: polygon(25px 0, 100% 0, 100% calc(100% - 25px), calc(100% - 25px) 100%, 0 100%, 0 25px);
+  background-image:
+    radial-gradient(ellipse 60% 120% at 100% 50%, rgb(var(--acc-rgb) / 0.32) 0%, rgb(var(--acc-rgb) / 0) 70%),
+    repeating-linear-gradient(115deg, rgb(255 255 255 / 0.03) 0 1px, rgb(255 255 255 / 0) 1px 10px),
+    linear-gradient(180deg, #17171a 0%, #0b0b0d 55%, #060607 100%) !important;
 }
 
+/* barrido de luz, como la placa del marco OBS */
 .container.rockg-alert .rockg-frame::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(105deg, transparent 0%, rgba(255, 0, 0, 0.12) 45%, transparent 90%);
-  pointer-events: none;
-  animation: rockgShine 0.9s ease-out 0.35s both;
+  content: '' !important;
+  position: absolute !important;
+  z-index: 1 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 90px !important;
+  pointer-events: none !important;
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.22) 50%, rgb(255 255 255 / 0) 100%) !important;
+  transform: translateX(-200px) skewX(-14deg);
+  animation: rockgBrillo 6.5s ease-in-out 0.9s infinite !important;
 }
 
-.container.rockg-alert .rockg-media {
-  flex-shrink: 0 !important;
-  width: 110px !important;
-  height: 110px !important;
-  min-width: 110px !important;
-  max-width: 110px !important;
+.container.rockg-alert .rockg-bar {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 26px !important;
+  bottom: 3px !important;
+  left: 3px !important;
+  width: 7px !important;
+  background: rgb(var(--acc-rgb) / 1) !important;
+  box-shadow: 0 0 16px rgb(var(--acc-rgb) / 1) !important;
+  transform-origin: top;
+  animation: rockgBarra 0.5s ease-out 0.3s both !important;
+}
+
+/* ---------- imagen / emote ---------- */
+.container.rockg-alert .alert-media-container.rockg-media {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 2 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  margin-right: 4px !important;
-  animation: rockgKicksEmote 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both;
+  flex: 0 0 176px !important;
+  width: 176px !important;
+  height: 176px !important;
+  min-width: 176px !important;
+  max-width: 176px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  animation: rockgSaltar 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s both !important;
+}
+
+.container.rockg-alert .rockg-media::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -14px !important;
+  left: -14px !important;
+  right: -14px !important;
+  bottom: -14px !important;
+  border: 3px solid rgb(var(--acc-rgb) / 1) !important;
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  opacity: 0;
+  animation: rockgOnda 0.9s ease-out 0.35s both !important;
 }
 
 .container.rockg-alert .alert-media {
-  width: 110px !important;
-  height: 110px !important;
+  position: relative !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 14px !important;
-  background: #111 !important;
-  border: 2px solid var(--rock-red) !important;
-  border-radius: 4px !important;
+  width: 176px !important;
+  height: 176px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
   overflow: hidden !important;
-  box-shadow: 0 0 16px rgba(255, 0, 0, 0.35) !important;
-  animation: rockgKicksMedia 1.8s ease-in-out 0.8s infinite;
+  background-image: radial-gradient(circle at 50% 45%, rgb(var(--acc-rgb) / 0.45) 0%, rgb(var(--acc-rgb) / 0.08) 52%, #0b0b0d 78%) !important;
+  border: 3px solid rgb(var(--acc-rgb) / 1) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 30px rgb(var(--acc-rgb) / 0.35) !important;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
 }
 
 .container.rockg-alert .alert-media img,
-.container.rockg-alert .rockg-media img {
-  width: 72px !important;
-  height: 72px !important;
-  min-width: 72px !important;
-  min-height: 72px !important;
-  max-width: 72px !important;
-  max-height: 72px !important;
-  object-fit: contain !important;
-  object-position: center !important;
+.container.rockg-alert .alert-media video {
   display: block !important;
+  position: static !important;
+  float: none !important;
+  width: 140px !important;
+  height: 140px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 140px !important;
+  max-height: 140px !important;
   margin: auto !important;
   padding: 0 !important;
-  border: none !important;
+  border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  flex-shrink: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.6));
+  animation: rockgFlotar 2.8s ease-in-out 1s infinite !important;
 }
 
-.container.rockg-alert .rockg-text-wrap {
-  flex: 1 !important;
+/* emblema de meses (sub) */
+.container.rockg-alert .rockg-emblema {
+  display: none !important;
+  position: absolute !important;
+  z-index: 3 !important;
+  right: -26px !important;
+  bottom: -24px !important;
+  width: 84px !important;
+  height: 84px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 0 10px rgb(var(--acc-rgb) / 0.9)) drop-shadow(0 4px 6px rgb(0 0 0 / 0.8));
+  animation: rockgEmblema 0.6s cubic-bezier(0.34, 1.7, 0.64, 1) 0.75s both !important;
+}
+
+.container.rockg-alert.rockg-con-emblema .rockg-emblema {
+  display: block !important;
+}
+
+/* ---------- textos ---------- */
+.container.rockg-alert .alert-text-container.rockg-text-wrap {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 2 !important;
   display: flex !important;
   align-items: center !important;
+  flex: 1 1 auto !important;
   min-width: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 .container.rockg-alert .alert-text {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
-  gap: 3px !important;
   width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  text-shadow: none !important;
+  transform: none;
 }
 
 .container.rockg-alert #alert-message {
   display: flex !important;
   flex-direction: column !important;
-  gap: 3px !important;
-}
-
-.container.rockg-alert .rockg-tag {
-  display: block !important;
-  font-size: 11px !important;
-  font-weight: 900 !important;
-  font-style: italic !important;
-  color: var(--rock-red) !important;
-  letter-spacing: 2px !important;
-  text-transform: none !important;
-  line-height: 1 !important;
-  margin: 0 0 4px 0 !important;
-  animation: rockgTagIn 0.5s ease-out 0.2s both;
-}
-
-.container.rockg-alert .rockg-line1 {
+  align-items: flex-start !important;
+  gap: 6px !important;
+  width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-size: 18px !important;
-  font-weight: 900 !important;
-  font-style: italic !important;
-  color: var(--rock-white) !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.5px !important;
-  line-height: 1.15 !important;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.25) !important;
-  white-space: normal !important;
-  word-break: break-word !important;
-  animation: rockgLine1In 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  text-align: left !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
 }
 
-.container.rockg-alert .rockg-line2 {
-  display: block !important;
-  margin: 2px 0 0 0 !important;
+.container.rockg-alert .rockg-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin: 0 0 4px 0 !important;
   padding: 0 !important;
-  font-size: 26px !important;
+}
+
+.container.rockg-alert .rockg-logo {
+  display: block !important;
+  width: 34px !important;
+  height: 29px !important;
+  flex: none !important;
+  filter: drop-shadow(0 0 5px rgb(255 60 60 / 0.9));
+  animation: rockgEtiqueta 0.5s ease-out 0.28s both !important;
+}
+
+.container.rockg-alert .rockg-micro {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: var(--ui) !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  line-height: 1 !important;
+  letter-spacing: 0.24em;
+  text-transform: uppercase !important;
+  color: #ff3b3b !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+  animation: rockgEtiqueta 0.55s ease-out 0.3s both !important;
+}
+
+.container.rockg-alert .rockg-micro i {
+  display: block !important;
+  width: 11px !important;
+  height: 11px !important;
+  background: rgb(var(--acc-rgb) / 1) !important;
+  box-shadow: 0 0 12px rgb(var(--acc-rgb) / 1) !important;
+  animation: rockgParpadeo 1s steps(2, end) infinite !important;
+}
+
+.container.rockg-alert .rockg-tier-badge {
+  display: inline-block !important;
+  margin: 0 0 0 4px !important;
+  padding: 6px 16px 5px !important;
+  font-family: var(--ui) !important;
+  font-size: 15px !important;
   font-weight: 900 !important;
   font-style: italic !important;
-  color: var(--rock-red) !important;
-  text-transform: uppercase !important;
   line-height: 1 !important;
-  text-shadow: 0 0 20px rgba(255, 0, 0, 0.75) !important;
+  letter-spacing: 0.2em;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  background: rgb(6 6 8 / 0.9) !important;
+  border: 2px solid rgb(var(--acc-rgb) / 1) !important;
+  box-shadow: 0 0 14px rgb(var(--acc-rgb) / 0.6) !important;
+  transform: skewX(-14deg);
+  animation: rockgInsignia 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both, rockgLatido 1.2s ease-in-out 1.2s infinite !important;
+}
+
+.container.rockg-alert .rockg-tier-badge:empty {
+  display: none !important;
+}
+
+/* título: placa roja inclinada (como "EN BREVES") */
+.container.rockg-alert #line1.rockg-line1 {
+  display: inline-block !important;
+  margin: 2px 0 2px 6px !important;
+  padding: 7px 24px 3px 20px !important;
+  font-family: var(--disp) !important;
+  font-size: 44px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  line-height: 1 !important;
+  letter-spacing: 2px;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  color: var(--tinta) !important;
+  text-shadow: none !important;
+  background-image: linear-gradient(180deg, rgb(var(--acc-rgb) / 1) 0%, rgb(var(--acc-rgb) / 0.85) 100%) !important;
+  background-color: #0a0a0a !important;
+  box-shadow: 0 0 0 3px #060607, 0 0 22px rgb(var(--acc-rgb) / 0.6) !important;
+  transform: skewX(-14deg);
+  animation: rockgGlitch 0.6s steps(1, end) 0.32s both !important;
+}
+
+.container.rockg-alert #line1.rockg-line1 b {
+  display: block !important;
+  font-weight: inherit !important;
+  transform: skewX(14deg);
+}
+
+/* nombre: letra condensada blanca con sombra dura (como "EMPEZANDO") */
+.container.rockg-alert #line2.rockg-line2 {
+  position: relative !important;
+  display: block !important;
+  max-width: 100% !important;
+  margin: 4px 0 0 0 !important;
+  padding: 4px 22px 10px 2px !important;
+  font-family: var(--disp) !important;
+  font-size: 104px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  line-height: 0.92 !important;
+  letter-spacing: 2px;
+  text-transform: uppercase !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
-  animation:
-    rockgNameIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s both,
-    rockgNameGlow 2s ease-in-out 1s infinite;
+  color: #ffffff !important;
+  background: transparent !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: 6px 6px 0 rgb(var(--acc-rgb) / 0.85), 0 0 34px rgb(var(--acc-rgb) / 0.5) !important;
+  animation: rockgNombre 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s both !important;
 }
 
-.container.rockg-alert--kicks .rockg-amount {
+.container.rockg-alert #line2.rockg-line2::before,
+.container.rockg-alert #line2.rockg-line2::after {
+  content: attr(data-t) !important;
+  position: absolute !important;
+  top: 4px !important;
+  left: 2px !important;
+  opacity: 0;
+  text-shadow: none !important;
+  pointer-events: none !important;
+}
+
+.container.rockg-alert #line2.rockg-line2::before {
+  color: rgb(var(--acc-rgb) / 1) !important;
+  -webkit-text-fill-color: rgb(var(--acc-rgb) / 1) !important;
+  animation: rockgGlitchA 3.4s steps(1, end) 1.2s infinite !important;
+}
+
+.container.rockg-alert #line2.rockg-line2::after {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  animation: rockgGlitchB 3.4s steps(1, end) 1.2s infinite !important;
+}
+
+.container.rockg-alert .rockg-amount {
   display: flex !important;
   align-items: baseline !important;
-  gap: 6px !important;
-  margin: 4px 0 0 0 !important;
-  animation: rockgAmountIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both;
+  gap: 14px !important;
+  width: auto !important;
+  margin: 2px 0 0 4px !important;
+  padding: 0 !important;
+  float: none !important;
+  clear: none !important;
+  animation: rockgMonto 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.62s both !important;
 }
 
-.container.rockg-alert--kicks .rockg-amount-num {
-  font-size: 28px !important;
+.container.rockg-alert .rockg-amount-num,
+.container.rockg-alert .rockg-tip-amount {
+  font-family: var(--disp) !important;
+  font-size: 66px !important;
   font-weight: 900 !important;
   font-style: italic !important;
-  color: var(--rock-white) !important;
-  text-shadow: 0 0 20px rgba(255, 0, 0, 0.75) !important;
   line-height: 1 !important;
-  animation: rockgKicksNum 1.6s ease-in-out 1.1s infinite;
+  letter-spacing: 2px;
+  color: #ffffff !important;
+  text-shadow: 4px 4px 0 rgb(var(--acc-rgb) / 0.85), 0 0 22px rgb(var(--acc-rgb) / 0.45) !important;
+  font-variant-numeric: tabular-nums !important;
 }
 
-.container.rockg-alert--kicks .rockg-amount-label {
-  font-size: 14px !important;
+.container.rockg-alert .rockg-tip-amount {
+  display: block !important;
+  margin: 2px 0 0 4px !important;
+  padding: 0 !important;
+  animation: rockgMonto 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.62s both !important;
+}
+
+.container.rockg-alert .rockg-amount-label {
+  font-family: var(--ui) !important;
+  font-size: 19px !important;
   font-weight: 900 !important;
   font-style: italic !important;
-  color: var(--rock-red) !important;
-  letter-spacing: 1px !important;
+  line-height: 1 !important;
+  letter-spacing: 0.22em;
   text-transform: uppercase !important;
+  color: rgb(var(--acc-rgb) / 1) !important;
+  text-shadow: none !important;
 }
 
-.container.rockg-alert--kicks .rockg-amount:empty,
-.container.rockg-alert--kicks .rockg-amount-num:empty { display: none !important; }
-
-/* Botrix {disposition} usa float — anular en todos los layouts del panel */
-.container.rockg-alert[class*="image"] .alert-media-container,
-.container.rockg-alert[class*="image"] .alert-text-container,
-.container.rockg-alert.image-left .alert-media-container,
-.container.rockg-alert.image-left .alert-text-container,
-.container.rockg-alert.image-right .alert-media-container,
-.container.rockg-alert.image-right .alert-text-container,
-.container.rockg-alert.image-top .alert-media-container,
-.container.rockg-alert.image-top .alert-text-container,
-.container.rockg-alert.image-behind .alert-media-container,
-.container.rockg-alert.image-behind .alert-text-container {
-  float: none !important;
-  clear: none !important;
-}
-
-.container.rockg-alert .alert-text-container {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  overflow: visible !important;
-}
-
-.container.rockg-alert .rockg-amount {
-  clear: none !important;
-  float: none !important;
-  width: auto !important;
-}
-
-.container.rockg-alert #line1:not(.rockg-line1),
-.container.rockg-alert #line2:not(.rockg-line2),
-.container.rockg-alert .alert-media-container > :not(.alert-media):not(.rockg-media) {
-  display: none !important;
-}
-
-.container.rockg-alert .rockg-line2.bounce { animation: rockgNameIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s both, rockgBounce 0.9s ease-in-out 1s infinite !important; }
-.container.rockg-alert .rockg-line2.pulse { animation: rockgNameIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s both, rockgPulse 1.2s ease-in-out 1s infinite !important; }
-.container.rockg-alert .rockg-line2.shake { animation: rockgNameIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s both, rockgShake 0.55s ease-in-out 1s infinite !important; }
-.container.rockg-alert .rockg-line2.flip { animation: rockgNameFlip 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s both, rockgNameGlow 2s ease-in-out 1.2s infinite !important; }
-.container.rockg-alert .rockg-line2.zoom { animation: rockgNameZoom 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s both, rockgNameGlow 2s ease-in-out 1.1s infinite !important; }
-
-@keyframes rockgKicksFrameIn {
-  from { opacity: 0; transform: translateY(-20px) scale(0.94); filter: brightness(1.5); }
-  to   { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
-}
-@keyframes rockgBorderPulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.35), inset 0 0 0 0 rgba(255, 0, 0, 0); }
-  50%      { box-shadow: 0 0 40px rgba(255, 0, 0, 0.7), inset 0 0 18px rgba(255, 0, 0, 0.08); }
-}
-@keyframes rockgKicksBar {
-  0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.7); opacity: 1; }
-  50%      { box-shadow: 0 0 24px rgba(255, 0, 0, 1); opacity: 0.85; }
-}
-@keyframes rockgShine {
-  from { left: -120%; }
-  to   { left: 140%; }
-}
-@keyframes rockgKicksEmote {
-  from { opacity: 0; transform: scale(0.3); filter: drop-shadow(0 0 20px #FF0000); }
-  to   { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
-}
-@keyframes rockgKicksMedia {
-  0%, 100% { box-shadow: 0 0 14px rgba(255, 0, 0, 0.3); border-color: #FF0000; }
-  50%      { box-shadow: 0 0 30px rgba(255, 0, 0, 0.7); border-color: #ff4444; }
-}
-@keyframes rockgTagIn {
-  from { opacity: 0; transform: translateY(-8px); letter-spacing: 6px; }
-  to   { opacity: 1; transform: translateY(0); letter-spacing: 2px; }
-}
-@keyframes rockgLine1In {
-  from { opacity: 0; transform: translateX(24px); filter: blur(4px); }
-  to   { opacity: 1; transform: translateX(0); filter: blur(0); }
-}
-@keyframes rockgNameIn {
-  from { opacity: 0; transform: translateX(32px) scale(0.85); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
-}
-@keyframes rockgNameGlow {
-  0%, 100% { text-shadow: 0 0 16px rgba(255, 0, 0, 0.6); }
-  50%      { text-shadow: 0 0 28px rgba(255, 0, 0, 1), 0 0 48px rgba(255, 0, 0, 0.35); }
-}
-@keyframes rockgAmountIn {
-  from { opacity: 0; transform: translateX(20px) scale(0.8); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
-}
-@keyframes rockgKicksNum {
-  0%, 100% { text-shadow: 0 0 16px rgba(255, 0, 0, 0.6); transform: scale(1); }
-  50%      { text-shadow: 0 0 32px rgba(255, 0, 0, 1), 0 0 16px rgba(255, 0, 0, 0.5); transform: scale(1.05); }
-}
-@keyframes rockgBounce {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-5px); }
-}
-@keyframes rockgPulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.06); }
-}
-@keyframes rockgShake {
-  0%, 100% { transform: translateX(0); }
-  25%      { transform: translateX(-4px); }
-  75%      { transform: translateX(4px); }
-}
-@keyframes rockgNameFlip {
-  from { opacity: 0; transform: perspective(400px) rotateY(-90deg); }
-  to   { opacity: 1; transform: perspective(400px) rotateY(0); }
-}
-@keyframes rockgNameZoom {
-  from { opacity: 0; transform: scale(0.2); }
-  60%  { transform: scale(1.12); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-/* --- Reset panel Botrix --- */
-.container.rockg-alert[class*="image"] .alert-media-container,
-.container.rockg-alert[class*="image"] .alert-text-container,
-.container.rockg-alert.image-left .alert-media-container,
-.container.rockg-alert.image-left .alert-text-container {
-  float: none !important;
-  clear: none !important;
-}
-
-.container.rockg-alert .alert-text-container {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  overflow: visible !important;
-}
-
-.container.rockg-alert .rockg-frame {
-  flex-wrap: nowrap !important;
-}
-
-.container.rockg-alert .rockg-amount {
-  clear: none !important;
-  float: none !important;
-  width: auto !important;
-}
-
-.container.rockg-alert #line1:not(.rockg-line1),
-.container.rockg-alert #line2:not(.rockg-line2),
-.container.rockg-alert .alert-media-container > :not(.alert-media):not(.rockg-media) {
-  display: none !important;
-}
-
-.container.rockg-alert #alert-message h3.rockg-line1,
-.container.rockg-alert #alert-message .rockg-line2,
-.container.rockg-alert #alert-message .rockg-tag,
-.container.rockg-alert #alert-message .rockg-tier-badge,
-.container.rockg-alert #alert-message .rockg-amount {
-  font-family: 'Montserrat', 'Arial Black', sans-serif !important;
-  background: transparent !important;
-  border: none !important;
-  float: none !important;
-  clear: none !important;
-}
-
-.container.rockg-alert .alert-media-container img,
-.container.rockg-alert .alert-media img {
-  float: none !important;
-  position: static !important;
-}
-
-/* --- Tier 50000 RocKG --- */
-.container.rockg-alert--kicks-50000 .rockg-frame {
-  max-width: 640px !important;
-  border: 4px solid #FFD700 !important;
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)) !important;
-  box-shadow: 0 0 80px rgba(255, 215, 0, 0.5), inset 0 0 30px rgba(255, 0, 0, 0.03) !important;
-  animation: rockgKicksFrameIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both, rockgBorderPulseTier50000 1.6s ease-in-out 0.75s infinite !important;
-}
-.container.rockg-alert--kicks-50000 .rockg-frame::before {
-  width: 7px !important;
-  background: linear-gradient(180deg, #FF0000, #FFD700) !important;
-  box-shadow: 0 0 30px rgba(255, 230, 80, 1) !important;
-}
-.container.rockg-alert--kicks-50000 .rockg-frame::after {
-  background: linear-gradient(105deg, transparent 0%, rgba(255, 215, 0, 0.16) 45%, transparent 90%) !important;
-}
-.container.rockg-alert--kicks-50000 .rockg-media {
-  width: 140px !important;
-  height: 140px !important;
-  min-width: 140px !important;
-  max-width: 140px !important;
-}
-.container.rockg-alert--kicks-50000 .alert-media {
-  width: 140px !important;
-  height: 140px !important;
-  border-color: #FFD700 !important;
-  box-shadow: 0 0 40px rgba(255, 215, 0, 0.5) !important;
-}
-.container.rockg-alert--kicks-50000 .alert-media img,
-.container.rockg-alert--kicks-50000 .rockg-media img {
-  width: 96px !important;
-  height: 96px !important;
-  min-width: 96px !important;
-  min-height: 96px !important;
-  max-width: 96px !important;
-  max-height: 96px !important;
-}
-.container.rockg-alert--kicks-50000 .rockg-tag { color: #FFD700 !important; }
-.container.rockg-alert--kicks-50000 .rockg-line1 {
-  font-size: 24px !important;
-  text-shadow: 0 0 30px rgba(255, 255, 255, 0.3) !important;
-}
-.container.rockg-alert--kicks-50000 .rockg-line2 {
-  font-size: 34px !important;
-  color: #FFD700 !important;
-  text-shadow: 0 0 60px rgba(255, 230, 80, 1) !important;
-  animation: rockgNameIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s both, rockgNameGlow 2s ease-in-out 1s infinite, rockgShake 0.55s ease-in-out 1.2s infinite !important;
-}
-.container.rockg-alert--kicks-50000 .rockg-amount-num {
-  font-size: 50px !important;
-  color: #FFD700 !important;
-  text-shadow: 0 0 42px rgba(255, 230, 80, 1) !important;
-}
-.container.rockg-alert--kicks-50000 .rockg-amount-label {
-  font-size: 16px !important;
-  color: #FFD700 !important;
-}
-@keyframes rockgBorderPulseTier50000 {
-  0%, 100% { box-shadow: 0 0 56px rgba(255, 215, 0, 0.5), inset 0 0 0 rgba(255, 0, 0, 0); }
-  50%      { box-shadow: 0 0 112px rgba(255, 230, 80, 1), inset 0 0 26px rgba(255, 215, 0, 0.08); }
-}
-
-.container.rockg-alert--kicks-50000 .rockg-tier-badge {
-  display: inline-block !important;
-  align-self: flex-start !important;
-  margin: 0 0 2px 0 !important;
-  padding: 2px 8px !important;
-  font-size: 10px !important;
-  font-weight: 900 !important;
-  font-style: italic !important;
-  letter-spacing: 1.5px !important;
-  color: #0A0A0A !important;
-  background: linear-gradient(90deg, #FFD700, #fff5a0) !important;
-  border: 1px solid #FFD700 !important;
-  border-radius: 2px !important;
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.45) !important;
-  animation: rockgTagIn 0.5s ease-out 0.15s both !important;
-}
-
-.container.rockg-alert--kicks-50000 .rockg-sparks {
-  position: absolute !important;
-  inset: 0 !important;
-  pointer-events: none !important;
+.container.rockg-alert #custom-message.rockg-msg {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
   overflow: hidden !important;
-  z-index: 2 !important;
-}
-.container.rockg-alert--kicks-50000 .rockg-sparks::before,
-.container.rockg-alert--kicks-50000 .rockg-sparks::after {
-  content: '';
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #FFD700;
-  box-shadow: 0 0 10px #FFD700;
-  animation: rockgSparkFloat 2.2s ease-in-out infinite;
-}
-.container.rockg-alert--kicks-50000 .rockg-sparks::before { top: 18%; right: 12%; }
-.container.rockg-alert--kicks-50000 .rockg-sparks::after { bottom: 22%; right: 28%; width: 4px; height: 4px; animation-delay: 0.9s; }
-@keyframes rockgSparkFloat {
-  0%, 100% { opacity: 0.3; transform: translateY(0); }
-  50%      { opacity: 1; transform: translateY(-8px) scale(1.3); }
+  max-width: 100% !important;
+  margin: 12px 0 0 0 !important;
+  padding: 9px 18px 9px 16px !important;
+  font-family: var(--ui) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  font-style: italic !important;
+  line-height: 1.28 !important;
+  text-align: left !important;
+  color: #e9e9ee !important;
+  text-shadow: none !important;
+  background: rgb(6 6 8 / 0.82) !important;
+  border-left: 5px solid rgb(var(--acc-rgb) / 1) !important;
+  box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.35) !important;
+  animation: rockgMensaje 0.5s ease-out 0.85s both !important;
 }
 
-.container.rockg-alert--kicks-50000 .rockg-frame {
-  background:
-    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 215, 0, 0.04) 2px, rgba(255, 215, 0, 0.04) 4px),
-    radial-gradient(ellipse at 90% 20%, rgba(255, 215, 0, 0.12) 0%, transparent 55%),
-    radial-gradient(ellipse at 10% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
-    linear-gradient(135deg, #1a1410 0%, #0A0A0A 100%) !important;
+.container.rockg-alert #custom-message:empty {
+  display: none !important;
 }
-.container.rockg-alert--kicks-50000 .rockg-line1 {
-  color: #FFD700 !important;
-  text-shadow: 0 0 16px rgba(255, 215, 0, 0.65), 0 0 32px rgba(255, 0, 0, 0.35) !important;
+
+/* ---------- nivel 2+: rayos 3D a los lados ---------- */
+.container.rockg-alert .rockg-zap,
+.container.rockg-alert .rockg-burst {
+  display: none !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+
+.container.rockg-alert .rockg-zap {
+  top: -30px !important;
+  width: 168px !important;
+  height: 300px !important;
+  filter: drop-shadow(0 0 18px rgb(255 30 30 / 0.9));
+}
+
+.container.rockg-alert .rockg-zap--izq {
+  left: -176px !important;
+  animation: rockgZapIzq 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both, rockgRayoFalla 5s linear 1s infinite !important;
+}
+
+.container.rockg-alert .rockg-zap--der {
+  right: -176px !important;
+  animation: rockgZapDer 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both, rockgRayoFalla 5s linear 1.6s infinite !important;
+}
+
+.container.rockg-alert.rockg-lvl-2 .rockg-zap,
+.container.rockg-alert.rockg-lvl-3 .rockg-zap {
+  display: block !important;
+}
+
+/* ---------- nivel 3: estallidos de cristal (como el banner) ---------- */
+.container.rockg-alert .rockg-burst {
+  top: 50% !important;
+  width: 560px !important;
+  height: 560px !important;
+  margin-top: -280px !important;
+  filter: drop-shadow(0 0 24px rgb(255 30 30 / 0.6));
+}
+
+.container.rockg-alert .rockg-burst--izq {
+  left: -380px !important;
+  animation: rockgCristalIzq 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.1s both, rockgCristalGira 26s linear 0.8s infinite !important;
+}
+
+.container.rockg-alert .rockg-burst--der {
+  right: -380px !important;
+  animation: rockgCristalDer 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.2s both, rockgCristalGira 30s linear 0.9s infinite reverse !important;
+}
+
+.container.rockg-alert.rockg-lvl-3 .rockg-burst {
+  display: block !important;
+}
+
+.container.rockg-alert.rockg-lvl-3 .rockg-zap {
+  top: -60px !important;
+}
+
+/* ---------- leyenda: nombre cromado y placa blanca ---------- */
+.container.rockg-alert.rockg-leyenda #line2.rockg-line2 {
+  color: #ffffff !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #ffffff 46%, #b9bcc8 54%, #eef0f5 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  filter: drop-shadow(6px 6px 0 rgb(200 0 0 / 1)) drop-shadow(0 0 26px rgb(255 26 26 / 0.6));
+}
+
+.container.rockg-alert.rockg-leyenda #line1.rockg-line1 {
+  color: #0a0a0a !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #d9dbe3 100%) !important;
+  box-shadow: 0 0 0 3px #060607, 0 0 0 6px rgb(var(--acc-rgb) / 1), 0 0 26px rgb(255 255 255 / 0.5) !important;
+}
+
+.container.rockg-alert.rockg-leyenda .rockg-tier-badge {
+  color: #0a0a0a !important;
+  background: #ffffff !important;
+}
+
+.container.rockg-alert.rockg-lvl-3 .rockg-frame::before {
+  top: 4px !important;
+  left: 4px !important;
+  right: 4px !important;
+  bottom: 4px !important;
+}
+
+/* ---------- animaciones ---------- */
+@keyframes rockgCaer {
+  0% { opacity: 0; transform: translateY(-280px) scale(0.92, 0.7) skewX(-12deg); }
+  55% { opacity: 1; transform: translateY(14px) scale(1.02, 1.04) skewX(2deg); }
+  78% { transform: translateY(-4px) scale(1, 1) skewX(0deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes rockgGolpe {
+  0%, 100% { transform: none; }
+  20% { transform: translate(-6px, 3px) rotate(-0.4deg); }
+  40% { transform: translate(5px, -3px) rotate(0.3deg); }
+  60% { transform: translate(-4px, 2px); }
+  80% { transform: translate(2px, -1px); }
+}
+
+@keyframes rockgGolpeFuerte {
+  0%, 100% { transform: none; }
+  10% { transform: translate(-14px, 6px) rotate(-1deg) scale(1.02); }
+  25% { transform: translate(12px, -8px) rotate(0.8deg); }
+  40% { transform: translate(-9px, 5px) rotate(-0.5deg); }
+  55% { transform: translate(7px, -4px); }
+  70% { transform: translate(-4px, 2px); }
+  85% { transform: translate(2px, -1px); }
+}
+
+@keyframes rockgEsquinaA {
+  from { opacity: 0; transform: translate(-40px, -40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes rockgEsquinaB {
+  from { opacity: 0; transform: translate(40px, 40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes rockgBorde {
+  0% { background-position: 120% 0; }
+  40%, 100% { background-position: -20% 0; }
+}
+
+@keyframes rockgBrillo {
+  0%, 55% { transform: translateX(-200px) skewX(-14deg); }
+  80%, 100% { transform: translateX(1200px) skewX(-14deg); }
+}
+
+@keyframes rockgBarra {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes rockgSaltar {
+  0% { opacity: 0; transform: scale(0.3) rotate(-18deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes rockgOnda {
+  0% { opacity: 0.95; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+
+@keyframes rockgFlotar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+
+@keyframes rockgEmblema {
+  0% { opacity: 0; transform: scale(0) rotate(-40deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes rockgEtiqueta {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes rockgParpadeo {
+  50% { opacity: 0.4; }
+}
+
+@keyframes rockgInsignia {
+  0% { opacity: 0; transform: skewX(-14deg) scale(0.2); }
+  100% { opacity: 1; transform: skewX(-14deg) scale(1); }
+}
+
+@keyframes rockgLatido {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.4); }
+}
+
+@keyframes rockgGlitch {
+  0% { opacity: 0; transform: translateX(-40px) skewX(-14deg); clip-path: inset(0 0 100% 0); }
+  10% { opacity: 1; transform: translateX(18px) skewX(-26deg); clip-path: inset(10% 0 55% 0); }
+  20% { transform: translateX(-12px) skewX(-14deg); clip-path: inset(60% 0 4% 0); }
+  30% { transform: translateX(7px) skewX(-6deg); clip-path: inset(24% 0 30% 0); }
+  45% { transform: translateX(-3px) skewX(-14deg); clip-path: inset(0 0 0 0); }
+  60% { transform: translateX(2px) skewX(-14deg); clip-path: inset(40% 0 38% 0); }
+  75%, 100% { opacity: 1; transform: skewX(-14deg); clip-path: inset(-30% -10% -30% -10%); }
+}
+
+@keyframes rockgNombre {
+  0% { opacity: 0; transform: translateX(80px) scale(0.8) skewX(-12deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* glitch periódico del nombre (como el título de las escenas) */
+@keyframes rockgGlitchA {
+  0%, 84%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  86% { opacity: 1; transform: translateX(-16px); clip-path: inset(18% 0 62% 0); }
+  90% { opacity: 1; transform: translateX(12px); clip-path: inset(58% 0 26% 0); }
+  94% { opacity: 1; transform: translateX(-8px); clip-path: inset(36% 0 48% 0); }
+}
+
+@keyframes rockgGlitchB {
+  0%, 84%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  86% { opacity: 1; transform: translateX(18px); clip-path: inset(42% 0 44% 0); }
+  90% { opacity: 1; transform: translateX(-14px); clip-path: inset(78% 0 8% 0); }
+  94% { opacity: 1; transform: translateX(9px); clip-path: inset(8% 0 80% 0); }
+}
+
+@keyframes rockgMonto {
+  0% { opacity: 0; transform: translateY(18px) scale(0.6); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes rockgMensaje {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes rockgRayoEntra {
+  0% { opacity: 0; transform: translateY(-60px) scale(0.4) rotate(30deg); }
+  100% { opacity: 1; transform: rotate(10deg); }
+}
+
+@keyframes rockgRayoFlota {
+  0%, 100% { transform: translateY(-6px) rotate(10deg); }
+  50% { transform: translateY(6px) rotate(10deg); }
+}
+
+@keyframes rockgRayoFalla {
+  0%, 58%, 64%, 100% { opacity: 1; }
+  59% { opacity: 0.3; }
+  60% { opacity: 1; }
+  62% { opacity: 0.5; }
+}
+
+@keyframes rockgZapIzq {
+  0% { opacity: 0; transform: translate(80px, -120px) scale(0.3) rotate(-30deg); }
+  100% { opacity: 1; transform: rotate(-12deg); }
+}
+
+@keyframes rockgZapDer {
+  0% { opacity: 0; transform: translate(-80px, -120px) scale(0.3) rotate(40deg) scaleX(-1); }
+  100% { opacity: 1; transform: rotate(14deg) scaleX(-1); }
+}
+
+@keyframes rockgCristalIzq {
+  0% { opacity: 0; transform: translateX(260px) scale(0.2) rotate(-90deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes rockgCristalDer {
+  0% { opacity: 0; transform: translateX(-260px) scale(0.2) rotate(90deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes rockgCristalGira {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rockgAparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rockgRespirar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes rockgRayosEntrar {
+  0% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rockgGirar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rockgGirarAtras {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* parpadeo del rayo, igual que en las escenas */
+@keyframes rockgRelampago {
+  0% { opacity: 0.95; }
+  12% { opacity: 0; }
+  22% { opacity: 0.8; }
+  34% { opacity: 0.1; }
+  46% { opacity: 0.6; }
+  60%, 100% { opacity: 0; }
+}
+
+@keyframes rockgDestello {
+  0% { opacity: 0; }
+  12% { opacity: var(--o, 0.4); }
+  100% { opacity: 0; }
+}
+
+@keyframes rockgChispa {
+  0% { opacity: 1; transform: translate(0, 0) scale(1.3); }
+  70% { opacity: 1; transform: translate(calc(var(--dx) * 0.85), calc(var(--dy) * 0.85)) scale(0.9); }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 90px)) scale(0.3); }
+}
+
+@keyframes rockgLluvia {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+
+@keyframes rockgConfeti {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) rotateX(0deg); }
+  8% { opacity: 1; }
+  100% { opacity: 0.9; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) rotateX(900deg); }
 }

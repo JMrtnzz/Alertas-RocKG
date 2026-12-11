@@ -1,18 +1,20 @@
-RocKG — Variante KICKs ≥ 5000
+RocKG — Variante KICKs ≥ 5000 (nivel 2)
 ================================
 
 Botrix → Settings → Alerts → KICKs → Variante
 
 Condición: amount >= 5000
 
-IMPORTANTE (para que se vea igual que el preview):
   1. Html → pegar html.html COMPLETO (incluye <link> de fuente)
   2. CSS  → pegar css.css en el campo CSS (no en Html)
   3. JS   → pegar js.js en el campo JavaScript
-  4. Campo de texto del panel → VACÍO o solo "-" (si pones "500 KICKS" sale debajo de la imagen)
-  5. Acepta el aviso de seguridad del custom code antes de guardar
-  6. NO importes/exportes JSON — edita solo Custom Code en cada variante
+  4. El campo de texto del panel no se usa (el título va fijo en el HTML)
+  5. Duración recomendada: 8 segundos
+  6. Acepta el aviso de seguridad del custom code antes de guardar
 
-OBS Browser Source: 800×200 + obs-custom-css.txt
+OBS Browser Source: 1920×1080 a pantalla completa + obs-custom-css.txt
+
+Si no necesitas otra imagen o sonido por nivel, no uses variantes:
+la alerta base de botrix/kicks/ ya cambia de nivel sola.
 
 Preview local: preview.html

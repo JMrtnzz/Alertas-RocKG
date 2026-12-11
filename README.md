@@ -4,7 +4,7 @@
 
 **Pack de alertas personalizadas para KICK · Botrix · OBS**
 
-Marco angular rojo, tipografía bold italic y animaciones listas para stream.
+Estilo RocKG 2026: lienzo 1920×1080, placa angular arriba al centro y efectos que crecen con el evento: rayos de luz, relámpagos, estallidos de cristal y lluvia de chispas.
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/es/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/es/docs/Web/CSS)
@@ -29,81 +29,103 @@ El código está organizado para que puedas:
 - **Entender** cómo se estructura una alerta custom para KICK + OBS
 - **Adaptar** colores, textos y animaciones a otro canal
 
-> Las imágenes (emotes, logo, mascota) se suben desde el panel de Botrix. No están incluidas en este repositorio.
+> Las imágenes (emotes, logo, mascota) se suben desde el panel de Botrix. Las de `assets/` solo se usan en las previews.
 
 ---
 
-## Paleta RocKG
+## Identidad RocKG 2026
+
+Sigue el mismo lenguaje que las escenas y marcos OBS del canal:
 
 | | Color | Uso |
 |:---:|:---:|-----|
-| 🔴 | `#FF0000` | Borde, acentos, glow principal |
-| ⬛ | `#0A0A0A` | Fondo del marco con textura grain |
-| ⬜ | `#FFFFFF` | Títulos y nombre del viewer |
-| 🟡 | `#FFD700` | Acento en subs, gifts y KICKs |
+| 🔴 | `#FF1A1A` | Borde, placas, sombras duras y brillo |
+| ⬛ | `#060607` → `#17171A` | Fondo de la tarjeta con rayado diagonal |
+| ⬜ | `#FFFFFF` | Nombre, esquinas HUD, cromado del nivel leyenda |
 
-**Tipografía:** [Montserrat Black Italic](https://fonts.google.com/specimen/Montserrat) · fallback `Arial Black`
+- **Tipografía:** [Bebas Neue](https://fonts.google.com/specimen/Bebas+Neue) / [Anton](https://fonts.google.com/specimen/Anton) en cursiva para títulos y nombre, [Inter](https://fonts.google.com/specimen/Inter) para textos pequeños (igual que las escenas, que usan Segoe UI / Inter)
+- **Piezas:** logo G, rayo 3D rojo y metálico, placa inclinada `skewX(-14deg)`, esquinas HUD blancas, franjas de peligro, código de barras, micro‑texto `// …` con cuadro que parpadea, estallidos de cristal del banner
+- **Sombra del nombre:** dura, `6px 6px 0` en rojo, como "EMPEZANDO"
 
-**Formas:** marco con esquinas cortadas (`clip-path`), rayos angulares 3D y pulso de borde en alertas premium.
+Las piezas de marca están en [`scripts/lib/marca.mjs`](scripts/lib/marca.mjs).
 
 ---
 
 ## Alertas incluidas
 
-| Evento | Carpeta | Título | Variables extra |
-|--------|---------|--------|-----------------|
-| Seguidores | [`botrix/follow/`](botrix/follow/) | ¡NUEVO SEGUIDOR! | `{name}` |
-| Suscripción | [`botrix/sub/`](botrix/sub/) | ¡NUEVA SUB! | `{name}`, `{message}` |
-| Sub regalada | [`botrix/gift/`](botrix/gift/) | ¡REGALÓ SUBS! | `{name}`, `{amount}`, `{message}` |
-| Host | [`botrix/host/`](botrix/host/) | ¡NUEVO HOST! | `{name}`, `{amount}` |
-| Propina | [`botrix/tip/`](botrix/tip/) | ¡DONACIÓN! | `{name}`, `{amount}`, `{message}` |
-| KICKs (base) | [`botrix/kicks/`](botrix/kicks/) | ¡KICKS RECIBIDOS! | `{name}`, `{amount}` |
-| KICKs tiers | [`botrix/kicks/variants/`](botrix/kicks/variants/) | 500 · 1K · 2K · 5K · 10K · 50K | Ver tabla de tiers abajo |
+| Evento | Carpeta | Título | Sube de nivel |
+|--------|---------|--------|---------------|
+| Seguidores | [`botrix/follow/`](botrix/follow/) | ¡NUEVO SEGUIDOR! | — |
+| Suscripción | [`botrix/sub/`](botrix/sub/) | ¡NUEVA SUB! / ¡RESUB! | Emblema y color por meses |
+| Sub regalada | [`botrix/gift/`](botrix/gift/) | ¡REGALÓ SUBS! | 5, 10, 20, 50 y 100 subs |
+| Host | [`botrix/host/`](botrix/host/) | ¡NUEVO HOST! | — |
+| Propina | [`botrix/tip/`](botrix/tip/) | ¡DONACIÓN! | 10, 25 y 50 |
+| KICKs | [`botrix/kicks/`](botrix/kicks/) | ¡KICKS RECIBIDOS! | 500 a 50.000 KICKs |
 
-### Variantes KICKs por cantidad
+### Niveles de efectos
 
-Carpetas listas para pegar **una por variante** en Botrix (`amount >= …`):
+Cada alerta lee `{amount}` y elige su nivel **sola**, sin variantes en Botrix.
 
-| Tier | Carpeta | Condición | Visual |
-|------|---------|-----------|--------|
-| 500 | [`variants/500/`](botrix/kicks/variants/500/) | `amount >= 500` | Glow rojo reforzado |
-| 1,000 | [`variants/1000/`](botrix/kicks/variants/1000/) | `amount >= 1000` | Badge HOT + dorado |
-| 2,000 | [`variants/2000/`](botrix/kicks/variants/2000/) | `amount >= 2000` | Badge FIRE + borde grueso |
-| 5,000 | [`variants/5000/`](botrix/kicks/variants/5000/) | `amount >= 5000` | Badge MEGA + chispas |
-| 10,000 | [`variants/10000/`](botrix/kicks/variants/10000/) | `amount >= 10000` | Badge ULTRA + shake |
-| 50,000 | [`variants/50000/`](botrix/kicks/variants/50000/) | `amount >= 50000` | LEGENDARY — máximo impacto |
+| Nivel | Efectos | Cuándo |
+|:-----:|---------|--------|
+| 0 | Tarjeta que cae con rebote, título glitch, esquineros, brillo, onda y chispas junto al emote | Todas las alertas normales |
+| 1 | + rayos de luz girando detrás de la tarjeta, halo de color, insignia | KICKs 500–1.999 · 5–9 subs regaladas · donación 10+ · sub de 12 meses |
+| 2 | + relámpagos que golpean la tarjeta, rayos 3D a los lados, sacudida leve, chispas cayendo | KICKs 2.000–9.999 · 10–19 subs · donación 25+ · sub de 24 meses |
+| 3 | + destello de pantalla, relámpagos de lado a lado, sacudida fuerte, estallidos de cristal blanco y rojo, lluvia de chispas y fragmentos | KICKs 10.000+ · 20+ subs · donación 50+ |
 
-Preview de todos los tiers: [`previews/kicks-tiers.html`](previews/kicks-tiers.html)
+| KICKs | Nivel | Título | Insignia |
+|------:|:-----:|--------|----------|
+| 500 | 1 | ¡500 KICKS! | HOT |
+| 1.000 | 1 | ¡1.000 KICKS! | FIRE |
+| 2.000 | 2 | ¡2.000 KICKS! | MEGA |
+| 5.000 | 2 | ¡5K KICKS! | ÉPICO |
+| 10.000 | 3 | ¡10K KICKS! | ULTRA |
+| 50.000 | 3 | ¡50K KICKS! (placa blanca y nombre cromado) | LEYENDA |
 
-**En Botrix:** crea 6 variantes en la pestaña KICKs, ordénalas de mayor a menor (50000 arriba) y pega el custom code de cada carpeta en su variante. La carpeta [`botrix/kicks/`](botrix/kicks/) queda para cantidades menores a 500.
+Los mínimos, títulos e insignias se cambian en [`scripts/lib/niveles.mjs`](scripts/lib/niveles.mjs) y luego se [regenera el código](#regenerar-el-código). **Revisa los de propinas**: dependen de la moneda en que te llegan las donaciones en Botrix.
 
-Cada carpeta contiene:
+La cantidad cuenta desde 0 al aparecer, los nombres largos se achican para caber y las etiquetas pasan a singular con 1 (1 SUB, 1 KICK, 1 MES).
+
+### Lo que permite Kick
+
+- **KICKs:** ya no hay catálogo de regalos. El selector de Kick solo ofrece 1, 10, 50, 100, 500, 1.000, 2.000, 5.000, 10.000 y 50.000 KICKs, y cada envío lleva un mensaje fijado en el chat. Por eso los niveles usan esos montos y la alerta muestra el mensaje.
+- **Subs regaladas:** hasta 500 en una sola compra. Hay niveles hasta 100+.
+- **Insignias de KICKs del canal:** Kick las da al acumular KICKs, pero no llegan como evento a Botrix, así que no tienen alerta.
+
+### Emblemas de sub por meses
+
+Si Botrix envía los meses en `{amount}`, la alerta de sub muestra el emblema del canal y toma su color:
+
+| Meses | Emblema | Título | Nivel |
+|------:|---------|--------|:-----:|
+| 1 | Bronce | ¡NUEVA SUB! | 0 |
+| 2 | Plata | ¡RESUB! | 0 |
+| 3 | Oro | ¡RESUB! | 0 |
+| 6 | Esmeralda | ¡MEDIO AÑO DE SUB! | 0 |
+| 9 | Zafiro | ¡9 MESES DE SUB! | 0 |
+| 12 | Amatista | ¡UN AÑO DE SUB! | 1 |
+| 18 | Rubí | ¡AÑO Y MEDIO DE SUB! | 1 |
+| 24 | Leyenda | ¡LEYENDA DEL CANAL! | 2 |
+
+Los emblemas están en [`assets/emblemas/`](assets/emblemas/) y Botrix los carga desde GitHub con jsDelivr (`EMBLEMAS_URL` en `niveles.mjs`). **Para que se vean en el stream, el repo tiene que estar subido (push) y ser público.** Si no cargan, la alerta sale igual, sin emblema.
+
+### Variantes de KICKs (opcional)
+
+[`botrix/kicks/variants/`](botrix/kicks/variants/) tiene una carpeta por nivel con el nivel **fijo**. Solo hacen falta si quieres otra imagen o sonido por nivel usando las variantes de Botrix (`amount >= …`, ordenadas de mayor a menor).
+
+Cada carpeta de alerta contiene:
 
 ```
 botrix/follow/
-├── html.html      → Estructura HTML + variables Botrix
-├── css.css        → Estilos, animaciones y variables CSS
-├── js.js          → Correcciones de layout en runtime
-└── preview.html   → Vista previa con datos de ejemplo
+├── html.html      → pestaña Html de Botrix
+├── css.css        → pestaña CSS (es el mismo en todas las alertas)
+├── js.js          → pestaña JavaScript (es el mismo en todas las alertas)
+└── preview.html   → vista previa a 1920×1080 en el navegador
 ```
 
-Los archivos `botrix/*.html` en la raíz de `botrix/` son versiones combinadas de referencia.
+Los archivos `botrix/*.html` son referencias combinadas.
 
----
-
-## Tecnologías
-
-| Capa | Tecnología | Rol en el proyecto |
-|------|------------|-------------------|
-| Marcado | **HTML5** | Estructura semántica de cada alerta y placeholders Botrix (`{name}`, `{img}`, etc.) |
-| Estilos | **CSS3** | Custom properties, `clip-path`, `@keyframes`, gradientes, sombras y responsive al widget |
-| Lógica | **JavaScript** (vanilla ES5) | IIFE, `MutationObserver`, corrección de layout y deduplicación de nombres |
-| Fuentes | **Google Fonts** | Montserrat Black Italic vía `@import` |
-| Widget | **[Botrix](https://botrix.live)** | Plataforma de alertas para KICK con soporte de custom code |
-| Overlay | **[OBS Studio](https://obsproject.com)** | Browser Source con CSS transparente (`obs-custom-css.txt`) |
-| Plataforma | **[KICK](https://kick.com)** | Destino del stream y origen de los eventos |
-
-No hay dependencias externas, bundlers ni frameworks. Todo es código plano listo para pegar.
+> **No edites `html.html`, `css.css` ni `js.js` a mano.** Se generan desde `scripts/lib/` (ver [Regenerar el código](#regenerar-el-código)).
 
 ---
 
@@ -112,18 +134,29 @@ No hay dependencias externas, bundlers ni frameworks. Todo es código plano list
 ```
 Alertas-RocKG/
 │
-├── botrix/                    # Código de producción para Botrix
+├── botrix/                    # Código para pegar en Botrix
 │   ├── follow/  sub/  gift/
 │   ├── host/    tip/   kicks/
-│   │   └── variants/          # Tiers 500–50K (una carpeta = una variante Botrix)
+│   │   └── variants/          # Niveles fijos de KICKs (opcional)
 │   └── *.html                 # Referencia combinada por tipo
 │
-├── previews/                  # Galería local sin Botrix
-│   ├── todas-las-alertas.html
-│   ├── kicks-tiers.html       # Galería de tiers KICKs
-│   ├── preview-theme.css      # Tema de la galería
-│   └── preview-helper.js      # Botón "Reproducir" en previews
+├── scripts/
+│   ├── build-alerts.mjs       # Genera las 6 alertas y las previews
+│   ├── generate-kicks-variants.mjs
+│   └── lib/
+│       ├── niveles.mjs        # Mínimos, títulos e insignias de cada nivel
+│       ├── estilos.mjs        # Todo el CSS (diseño y animaciones)
+│       ├── botrix.mjs         # HTML y JS (efectos, relámpagos, partículas)
+│       ├── marca.mjs          # Logo G, rayo 3D y estallidos de cristal
+│       └── previews.mjs       # Páginas de preview
 │
+├── previews/
+│   ├── todas-las-alertas.html # Galería de todas las alertas
+│   ├── kicks-tiers.html       # Galería de los niveles de KICKs
+│   └── escenas/               # Una página 1920×1080 por escena
+│
+├── assets/                    # Imágenes de las previews
+│   └── emblemas/              # Emblemas de sub (los usa la alerta en vivo)
 └── obs-custom-css.txt         # Fondo transparente para OBS
 ```
 
@@ -131,13 +164,14 @@ Alertas-RocKG/
 
 ## Preview local
 
-Clona el repo y abre en tu navegador:
+Abre en tu navegador:
 
 ```
 previews/todas-las-alertas.html
+previews/kicks-tiers.html
 ```
 
-Verás las **6 alertas** con datos simulados. También puedes abrir cada `preview.html` por separado o usar el botón **↻ Reproducir** para reiniciar la animación.
+Cada recuadro muestra la fuente de OBS completa reducida. **↻ Repetir** reinicia la animación y **Abrir 1920×1080** la muestra a tamaño real (clic en la página para repetir).
 
 ---
 
@@ -155,7 +189,7 @@ Settings → Alerts → [pestaña del evento]
 ```
 
 1. **Sube la imagen** del emote o logo (botón verde de upload)
-2. **Campo de texto del panel** → déjalo vacío o pon `-`. El título ya está en el HTML; el nombre viene de `{name}`. No repitas `{name}` en el panel o se duplicará.
+2. **Campo de texto del panel** → da igual lo que pongas: el HTML no usa `{text}`. El título va fijo y el nombre sale de `{name}`.
 3. **Custom Code** → pega el contenido de la carpeta:
 
 | Campo Botrix | Archivo |
@@ -165,31 +199,30 @@ Settings → Alerts → [pestaña del evento]
 | JavaScript | `js.js` |
 | Campos personalizados | no modificar |
 
-4. **Exportar esta Alerta** → **Test Alert**
-5. Copia la **Widget URL** → OBS → **Browser Source**
-
-### Variables Botrix
-
-```
-{name}        → Nombre del viewer
-{text}        → Texto principal
-{message}     → Mensaje adicional
-{amount}      → Cantidad (subs, propina, viewers, KICKs)
-{img}         → Imagen/GIF — usar dentro de .alert-media (NO {image})
-{sound}       → Sonido (configurado en el panel)
-{animation}   → Clase de animación en .rockg-line2
-{disposition} → Layout en .container
-{transition}  → Transición en .container
-```
+4. **Duración** → ver tabla abajo
+5. **Test Alert** para probar
+6. Copia la **Widget URL** → OBS → **Browser Source** a 1920×1080
 
 ### Ajustes del panel recomendados
 
 | Opción | Valor |
 |--------|-------|
-| Disposición | Imagen izquierda · texto derecha |
-| Animación de entrada | Fade o Slide |
-| Duración | ~6 segundos |
-| Fuente / color del panel | Irrelevante — el CSS custom lo sobreescribe |
+| Duración: follow, sub, host | 6 segundos |
+| Duración: gift, tip, KICKs | 8–9 segundos (los efectos de nivel 3 duran ~8 s) |
+| Animación de entrada | Ninguna o Fade (la tarjeta ya tiene su entrada) |
+| Disposición, fuente y colores del panel | Irrelevantes — el CSS custom los sobreescribe |
+
+### Variables Botrix
+
+```
+{name}        → Nombre del viewer
+{amount}      → Cantidad (subs, propina, viewers, KICKs) — decide el nivel
+{message}     → Mensaje del viewer
+{img}         → Imagen/GIF/video subido en el panel
+{animation}   → Clase de animación (en #line2)
+{disposition} → Clase de disposición (en .container)
+{transition}  → Clase de transición (en .container)
+```
 
 ---
 
@@ -197,11 +230,14 @@ Settings → Alerts → [pestaña del evento]
 
 | Campo | Valor |
 |-------|-------|
-| Ancho | `800` |
-| Alto | `200` |
-| FPS | `30` |
+| Ancho | `1920` |
+| Alto | `1080` |
+| FPS | `60` (o `30` si tu PC va justo) |
+| Posición | Toda la pantalla, encima del juego y la cámara |
 | Actualizar navegador cuando la escena esté activa | ✓ |
 | CSS personalizado | Pegar `obs-custom-css.txt` |
+
+Si tu lienzo de OBS no es 1920×1080, deja la fuente a 1920×1080 y estírala para cubrir la pantalla.
 
 Después de editar código en Botrix: clic derecho en la fuente → **Actualizar**.
 
@@ -216,78 +252,55 @@ flowchart LR
     A[Evento KICK] --> B[Botrix]
     B --> C[Reemplaza variables]
     C --> D[HTML + CSS + JS]
-    D --> E[Widget URL]
-    E --> F[OBS Browser Source]
+    D --> E[JS elige el nivel con amount]
+    E --> F[OBS Browser Source 1920×1080]
 ```
 
-### Estructura HTML
+### Capas
 
-Todas las alertas comparten el mismo esqueleto:
-
-```html
-<div class="container rockg-alert {disposition} {transition}">
-  <div class="rockg-frame">
-    <div class="alert-media-container rockg-media">
-      <div class="alert-media">{img}</div>
-    </div>
-    <div class="alert-text-container rockg-text-wrap">
-      <div class="alert-text">
-        <div id="alert-message">
-          <span class="rockg-tag">RocKG</span>
-          <h3 class="rockg-line1">¡TÍTULO!</h3>
-          <span class="rockg-line2 {animation}">{name}</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+```
+.container.rockg-alert         lienzo fijo 100vw × 100vh
+├── .rockg-fx--back            viñeta, halo y rayos de luz (detrás)
+├── .rockg-stage               tarjeta arriba al centro (1000 px)
+│   └── .rockg-shake           recibe la sacudida
+│       ├── esquineros
+│       └── .rockg-frame       borde animado + interior oscuro
+│           ├── .alert-media   {img}
+│           └── #alert-message tag, insignia, #line1 (título), #line2 ({name}), cantidad
+│               #custom-message {message}
+└── .rockg-fx--front           relámpagos (SVG), partículas y destellos (delante)
 ```
 
-Las alertas con cantidad (`gift`, `tip`, `host`, `kicks`) añaden `.rockg-amount` con `{amount}`. Las que admiten mensaje libre incluyen `#custom-message` con `{message}`.
+### Cómo procesa Botrix el custom code
 
-### Clases CSS principales
-
-| Clase | Función |
-|-------|---------|
-| `.container.rockg-alert` | Contenedor raíz; define variables `--rock-red`, `--rock-black`, etc. |
-| `.rockg-frame` | Marco visual con borde, sombra, `clip-path` y animación de entrada |
-| `.rockg-tag` | Etiqueta "RocKG" sobre el título |
-| `.rockg-line1` | Título fijo de la alerta (ej. ¡NUEVA SUB!) |
-| `.rockg-line2` | Nombre del viewer con animación `{animation}` |
-| `.rockg-amount` | Bloque de cantidad numérica |
-| `.rockg-msg` | Mensaje opcional del viewer |
-
-Modificadores por tipo: `.rockg-alert--sub`, `.rockg-alert--gift`, `.rockg-alert--tip`, etc.
+- Reemplaza `{name}`, `{amount}`, `{message}`, `{img}`, `{text}`, `{animation}`, `{disposition}` y `{transition}` antes de usar el código. Por si lo hace también en las pestañas CSS/JS, ni el CSS ni el JS llevan esas palabras entre llaves.
+- Si no hay cantidad, `{amount}` llega como `0` (la alerta la oculta).
+- La pestaña JavaScript se rechaza si contiene etiquetas HTML: el JS no usa `<` ni `>`.
+- Debajo de tu CSS sigue cargando su CSS base (`.center-view`, `.side-view`, texto centrado, sombras negras). El CSS generado lleva `!important` en todo lo que Botrix toca, salvo en las propiedades animadas.
 
 ### JavaScript (`js.js`)
 
-Cada alerta ejecuta un **IIFE** que:
+1. Fondo transparente en `html` y `body`
+2. Oculta la cantidad o el mensaje si llegan vacíos
+3. Achica los nombres largos hasta que quepan
+4. Elige el nivel según `{amount}` (o el fijo de una variante), cambia título e insignia y cuenta la cantidad desde 0
+5. Lanza la coreografía del nivel: chispas, relámpagos SVG generados al azar, destellos, sacudidas, lluvia y confeti
+6. Reintenta unos instantes si Botrix ejecuta el JS antes de pintar el HTML
 
-1. Fuerza fondo transparente en `html` y `body` (necesario para OBS)
-2. Corrige el layout que Botrix puede alterar (`float`, tamaños de imagen)
-3. Normaliza imágenes a **72×72 px** con `object-fit: contain`
-4. Elimina nombres duplicados si Botrix los inyecta dos veces (`dedupeName`)
-5. Observa cambios en el DOM con **`MutationObserver`** y reaplica correcciones
-6. Oculta `#custom-message` si `{message}` llega vacío (en alertas que lo usan)
+Los destellos están espaciados (máximo ~2 por segundo) para no molestar la vista.
 
-### Animaciones CSS
+---
 
-| Alerta | Animaciones destacadas |
-|--------|------------------------|
-| Follow | `rockgFrameIn`, pulso de borde rojo |
-| Sub | `rockgSubFrameIn`, `rockgSubBorderPulse`, acento dorado |
-| Gift | Entrada con escala + brillo en cantidad |
-| Host / Tip / KICKs | Variantes del frame base con timing propio |
+## Regenerar el código
 
-Todas usan `cubic-bezier` para entradas elásticas y `!important` para ganar especificidad frente a los estilos por defecto de Botrix.
+Necesitas [Node.js](https://nodejs.org) (sin dependencias). Desde la raíz del repo:
 
-### Previews locales
+```
+node scripts/build-alerts.mjs
+node scripts/generate-kicks-variants.mjs
+```
 
-| Archivo | Descripción |
-|---------|-------------|
-| `preview-theme.css` | Tema oscuro cyberpunk para la galería y HUD de preview |
-| `preview-helper.js` | Detecta `?embed=1` y habilita el botón de reproducción |
-| `preview.html` | Simula el widget Botrix a 800×200 con datos estáticos |
+El primero rehace `html.html`, `css.css`, `js.js` y `preview.html` de las 6 alertas, los `botrix/*.html` combinados y las previews. El segundo rehace las variantes de KICKs.
 
 ---
 
@@ -295,13 +308,13 @@ Todas usan `cubic-bezier` para entradas elásticas y `!important` para ganar esp
 
 | Qué cambiar | Dónde |
 |-------------|-------|
-| Colores de marca | Variables `--rock-*` en cada `css.css` |
-| Títulos y tag | `.rockg-line1` y `.rockg-tag` en `html.html` |
-| Imágenes | Panel de Botrix (no rutas en código) |
-| Duración / timing | `@keyframes` y `animation` en `css.css` |
-| Sonidos | Panel de Botrix por alerta |
+| Mínimos, títulos e insignias por nivel | `scripts/lib/niveles.mjs` |
+| Títulos normales y etiquetas | `ALERTAS` en `scripts/build-alerts.mjs` |
+| Colores, tamaños, posición de la tarjeta | `scripts/lib/estilos.mjs` (`--acc-rgb`, `.rockg-stage`) |
+| Cuántos relámpagos, chispas y cuándo | `coreografia()` en `scripts/lib/botrix.mjs` |
+| Imágenes y sonidos | Panel de Botrix |
 
-Haz fork, edita y repite la instalación pestaña por pestaña.
+Después de cualquier cambio: regenera y vuelve a pegar los tres archivos en Botrix.
 
 ---
 
@@ -309,14 +322,17 @@ Haz fork, edita y repite la instalación pestaña por pestaña.
 
 | Síntoma | Solución |
 |---------|----------|
-| Se ve bien en Test Alert pero mal en OBS | Revisa tamaño 800×200 y pega `obs-custom-css.txt` |
-| Nombre duplicado | Vacía el campo de texto del panel; no uses `{name}` ahí |
-| Doble imagen o texto | Usa solo custom code; desactiva estilos del panel |
+| La alerta sale pequeña o cortada en OBS | La fuente debe ser 1920×1080 y cubrir toda la pantalla |
+| Texto centrado o cantidad debajo de la imagen | CSS viejo: vuelve a pegar el `css.css` completo |
+| No salen rayos ni relámpagos | JS viejo o no pegado: vuelve a pegar `js.js`. Revisa también los mínimos en `niveles.mjs` |
+| Los efectos se cortan antes de terminar | Sube la duración de esa alerta en Botrix a 8–9 s |
+| Sale "0 KICKS" / "0 ESPECTADORES" | JS viejo: vuelve a pegar `js.js` |
+| Nombre duplicado | Pegaste un HTML viejo: vuelve a pegar `html.html` |
+| Botrix dice que el JS tiene etiquetas HTML | Pegaste el `.html` en la pestaña JavaScript; ahí va solo `js.js` |
 | Imagen no aparece | Usa `{img}`, nunca `{image}` |
-| Alerta recortada | Aumenta el Browser Source a mínimo 800×200 |
-| Fuente incorrecta | Si Google Fonts no carga, el fallback es Arial Black |
-| Cambios no se reflejan | Exporta la alerta en Botrix y actualiza la fuente OBS |
-| Tiers KICKs no se ve igual que preview | Campo de texto del panel **vacío**; pega html/css/js nuevos; el "500 KICKS" debajo de la imagen es texto del panel |
+| Fuente incorrecta | Las fuentes vienen de Google Fonts; si no cargan, usa Impact / Arial Black |
+| No sale el emblema de sub | Sube el repo a GitHub (público) y espera unos minutos a jsDelivr |
+| Cambios no se reflejan | Guarda en Botrix y actualiza la fuente en OBS |
 
 ---
 
