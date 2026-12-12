@@ -5,6 +5,8 @@
   var EMBLEMAS = window.ROCKG_EMBLEMAS || "https://cdn.jsdelivr.net/gh/JMrtnzz/Alertas-RocKG@main/assets/emblemas/";
 
   var SVG = 'http://www.w3.org/2000/svg';
+  // tamaño de la tarjeta (igual que ESCALA en scripts/lib/estilos.mjs)
+  var E = 0.72;
   var root = null;
   var intentos = 0;
 
@@ -47,6 +49,10 @@
       var v = limpio(num.textContent);
       var unoOculto = cantidad.getAttribute('data-ocultar-uno') && numero(v) === 1;
       ocultar(cantidad, v === '' || v === '0' || unoOculto);
+      // propina: Botrix manda solo el número, se le pone el signo de dólar
+      if (cantidad.className.indexOf('rockg-tip-amount') !== -1 && /^[0-9.,]+$/.test(v)) {
+        cantidad.textContent = '$' + v;
+      }
       // singular: 1 SUB, 1 KICK, 1 MES
       var etiqueta = root.querySelector('.rockg-amount-label');
       if (etiqueta && etiqueta.getAttribute('data-uno') && numero(v) === 1) {
@@ -57,13 +63,22 @@
     if (msg) ocultar(msg, limpio(msg.textContent) === '');
   }
 
+  // insignia vacía fuera (en CSS sería :empty, que Botrix rompe al guardar)
+  function ocultarInsignia() {
+    var insignia = root.querySelector('.rockg-tier-badge');
+    if (insignia) ocultar(insignia, limpio(insignia.textContent) === '');
+  }
+
   // ---------- nombres largos: achica la letra hasta que quepa ----------
   function ajustarNombre() {
     var el = root.querySelector('.rockg-line2');
     if (!el) return;
     el.setAttribute('data-t', limpio(el.textContent));
-    for (var t = 104; t !== 48; t -= 4) {
-      el.style.setProperty('font-size', t + 'px', 'important');
+    // parte del tamaño que trae el CSS y baja hasta la mitad si hace falta
+    el.style.removeProperty('font-size');
+    var t0 = parseFloat(window.getComputedStyle(el).fontSize) || 75;
+    for (var t = t0; alMenos(t, t0 * 0.5); t -= 2) {
+      el.style.setProperty('font-size', t.toFixed(1) + 'px', 'important');
       if (alMenos(el.clientWidth + 1, el.scrollWidth)) return;
     }
   }
@@ -127,6 +142,8 @@
     }
     el.textContent = '0';
     en(0.55, function () { requestAnimationFrame(paso); });
+    // respaldo: si el navegador pausa las animaciones, deja el número final igual
+    en(0.55 + dur / 1000 + 0.2, function () { el.textContent = Math.round(hasta).toLocaleString('es-CO'); });
   }
 
   // ---------- geometría de la tarjeta ----------
@@ -159,7 +176,7 @@
   function estallido(x, y, n, fuerza) {
     while (n--) {
       var ang = azar(0, Math.PI * 2);
-      var dist = azar(fuerza * 0.35, fuerza);
+      var dist = azar(fuerza * 0.35, fuerza) * E;
       particula('rockg-p--chispa', x, y, {
         dx: (Math.cos(ang) * dist).toFixed(1) + 'px',
         dy: (Math.sin(ang) * dist * 0.7).toFixed(1) + 'px',
@@ -169,6 +186,7 @@
     }
   }
 
+  // lluvia y confeti: solo los niveles 2 y 3, a pantalla completa
   function lluvia(n, segundos) {
     var W = root.clientWidth;
     var H = root.clientHeight;
@@ -276,10 +294,10 @@
       blanco = [azar(c.x + 60, c.x + c.w - 60), c.y + 4];
       origen = [blanco[0] + azar(-420, 420), -40];
     } else if (lado === 1) {
-      blanco = [c.x + 4, azar(c.y + 30, c.y + c.h - 30)];
+      blanco = [c.x + 4, azar(c.y + 20, c.y + c.h - 20)];
       origen = [c.x - azar(220, 620), -40];
     } else {
-      blanco = [c.x + c.w - 4, azar(c.y + 30, c.y + c.h - 30)];
+      blanco = [c.x + c.w - 4, azar(c.y + 20, c.y + c.h - 20)];
       origen = [c.x + c.w + azar(220, 620), -40];
     }
     rayo(origen, blanco, fuerte ? 4 : 3);
@@ -288,11 +306,10 @@
     estallido(blanco[0], blanco[1], fuerte ? 22 : 12, fuerte ? 230 : 150);
   }
 
-  // relámpago que cruza la pantalla de arriba abajo
+  // relámpago que cruza la pantalla de arriba abajo, por los lados de la tarjeta
   function cruzar() {
     var W = root.clientWidth;
     var H = root.clientHeight;
-    // por los lados, para no tapar la tarjeta
     var lado = Math.random() - 0.5;
     var inicio = lado === Math.abs(lado) ? azar(W * 0.62, W - 40) : azar(40, W * 0.38);
     rayo([inicio, -40], [inicio + azar(-380, 380), H + 40], 3);
@@ -304,15 +321,17 @@
     var cy = c.y + c.h / 2;
     root.style.setProperty('--cy', cy.toFixed(0) + 'px');
 
-    var mx = c.x + 130;
-    en(0.38, function () { estallido(mx, cy, nivel ? 26 : 14, nivel ? 260 : 170); });
+    var mx = c.x + 130 * E;
+    en(0.38, function () { estallido(mx, cy, nivel ? 22 : 10, nivel ? 260 : 170); });
 
     if (alMenos(nivel, 1)) {
-      en(1.25, function () { estallido(c.x + c.w / 2, cy, 18, 320); });
+      en(1.25, function () { estallido(c.x + c.w / 2, cy, 16, 320); });
     }
 
+    // nivel 2 y 3: eventos importantes, efectos épicos a pantalla completa
     if (nivel === 2) {
       [0.3, 1.1, 2.0, 3.3, 5.0].forEach(function (s) { en(s, function () { impacto(false); }); });
+      [1.5, 3.9].forEach(function (s) { en(s, cruzar); });
       lluvia(35, 4.5);
     }
 
@@ -346,6 +365,7 @@
     // las fuentes de Google pueden llegar después: vuelve a medir
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarNombre);
     var nivel = aplicarNivel();
+    ocultarInsignia();
     coreografia(nivel);
   }
 

@@ -17,7 +17,10 @@ const CSS = String.raw`
    Generado por scripts/build-alerts.mjs (scripts/lib/estilos.mjs)
    ========================================================= */
 
-*, *::before, *::after {
+/* Botrix pierde reglas cortas cuyo selector termina en ::before, ::after o :empty;
+   por eso aquí no hay ninguna (lo que hacía :empty lo hace el JS). */
+.container.rockg-alert,
+.container.rockg-alert * {
   box-sizing: border-box;
 }
 
@@ -73,7 +76,7 @@ body {
 }
 
 .container.rockg-alert .rockg-fx--back { z-index: 1; }
-.container.rockg-alert .rockg-fx--front { z-index: 5; }
+.container.rockg-alert .rockg-fx--front { z-index: 2; }
 
 .container.rockg-alert .rockg-vignette,
 .container.rockg-alert .rockg-glowfield,
@@ -86,10 +89,10 @@ body {
 .container.rockg-alert .rockg-glowfield {
   left: 50%;
   top: var(--cy);
-  width: 1600px;
-  height: 760px;
-  margin: -380px 0 0 -800px;
-  background-image: radial-gradient(ellipse at center, rgb(var(--acc-rgb) / 0.4) 0%, rgb(var(--acc-rgb) / 0.13) 34%, rgb(var(--acc-rgb) / 0) 68%);
+  width: 1300px;
+  height: 520px;
+  margin: -260px 0 0 -650px;
+  background-image: radial-gradient(ellipse at center, rgb(var(--acc-rgb) / 0.3) 0%, rgb(var(--acc-rgb) / 0.08) 38%, rgb(var(--acc-rgb) / 0) 66%);
   animation: rockgAparecer 0.6s ease-out 0.1s both, rockgRespirar 2.6s ease-in-out 0.8s infinite;
 }
 
@@ -97,9 +100,9 @@ body {
   --rays-a: 0.42;
   left: 50%;
   top: var(--cy);
-  width: 2100px;
-  height: 2100px;
-  margin: -1050px 0 0 -1050px;
+  width: 1300px;
+  height: 1300px;
+  margin: -650px 0 0 -650px;
   animation: rockgRayosEntrar 1.1s cubic-bezier(0.2, 0.9, 0.3, 1) 0.15s both;
 }
 
@@ -122,7 +125,7 @@ body {
 }
 
 .container.rockg-alert .rockg-rays::after {
-  display: none;
+  display: var(--rays2, none);
   background-image: repeating-conic-gradient(from 4deg, rgb(255 255 255 / 0) 0deg 13deg, rgb(255 255 255 / 0.3) 14.5deg 15.5deg, rgb(255 255 255 / 0) 17deg 30deg);
   animation: rockgGirarAtras 44s linear infinite;
 }
@@ -137,10 +140,12 @@ body {
   animation: rockgAparecer 0.5s ease-out both, rockgRespirar 1.8s ease-in-out 0.6s infinite;
 }
 
+/* Alertas normales y nivel 1: nada tapa la pantalla, solo un brillo pegado a la tarjeta.
+   Nivel 2 y 3 (KICKs 2.000+, 10+ subs regaladas, donaciones grandes): efectos épicos
+   a pantalla completa. Esos tamaños van en vw/vh para que no los cambie la escala. */
 .container.rockg-alert.rockg-lvl-1 .rockg-glowfield,
 .container.rockg-alert.rockg-lvl-2 .rockg-glowfield,
 .container.rockg-alert.rockg-lvl-3 .rockg-glowfield,
-.container.rockg-alert.rockg-lvl-1 .rockg-rays,
 .container.rockg-alert.rockg-lvl-2 .rockg-rays,
 .container.rockg-alert.rockg-lvl-3 .rockg-rays,
 .container.rockg-alert.rockg-lvl-2 .rockg-vignette,
@@ -148,9 +153,23 @@ body {
   display: block;
 }
 
+.container.rockg-alert.rockg-lvl-2 .rockg-glowfield,
+.container.rockg-alert.rockg-lvl-3 .rockg-glowfield {
+  width: 83vw;
+  height: 70vh;
+  margin: -35vh 0 0 -41.5vw;
+  background-image: radial-gradient(ellipse at center, rgb(var(--acc-rgb) / 0.4) 0%, rgb(var(--acc-rgb) / 0.13) 34%, rgb(var(--acc-rgb) / 0) 68%);
+}
+
+.container.rockg-alert.rockg-lvl-2 .rockg-rays,
+.container.rockg-alert.rockg-lvl-3 .rockg-rays {
+  width: 110vw;
+  height: 110vw;
+  margin: -55vw 0 0 -55vw;
+}
+
 .container.rockg-alert.rockg-lvl-2 .rockg-rays { --rays-a: 0.55; }
-.container.rockg-alert.rockg-lvl-3 .rockg-rays { --rays-a: 0.66; }
-.container.rockg-alert.rockg-lvl-3 .rockg-rays::after { display: block; }
+.container.rockg-alert.rockg-lvl-3 .rockg-rays { --rays-a: 0.66; --rays2: block; }
 .container.rockg-alert.rockg-lvl-2 .rockg-vignette { --vig-a: 0.14; }
 .container.rockg-alert.rockg-lvl-3 .rockg-vignette { --vig-a: 0.32; }
 
@@ -365,10 +384,10 @@ body {
   content: '';
   position: absolute;
   z-index: -1;
-  top: 3px;
-  left: 3px;
-  right: 3px;
-  bottom: 3px;
+  top: var(--borde, 3px);
+  left: var(--borde, 3px);
+  right: var(--borde, 3px);
+  bottom: var(--borde, 3px);
   clip-path: polygon(25px 0, 100% 0, 100% calc(100% - 25px), calc(100% - 25px) 100%, 0 100%, 0 25px);
   background-image:
     radial-gradient(ellipse 60% 120% at 100% 50%, rgb(var(--acc-rgb) / 0.32) 0%, rgb(var(--acc-rgb) / 0) 70%),
@@ -480,16 +499,20 @@ body {
   animation: rockgFlotar 2.8s ease-in-out 1s infinite;
 }
 
-/* emblema de meses (sub) */
+/* emblema de meses (sub): va en la fila del título, junto a la insignia */
 .container.rockg-alert .rockg-emblema {
   display: none;
-  position: absolute;
+  position: relative;
   z-index: 3;
-  right: -26px;
-  bottom: -24px;
-  width: 84px;
-  height: 84px;
-  margin: 0;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  /* Botrix obliga a toda imagen a medir mínimo 200 a 350 píxeles (.side-view img): se anula */
+  min-width: 0;
+  min-height: 0;
+  max-width: 46px;
+  max-height: 46px;
+  margin: -8px 0 -8px 2px;
   padding: 0;
   border: 0;
   object-fit: contain;
@@ -617,10 +640,6 @@ body {
   animation: rockgInsignia 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both, rockgLatido 1.2s ease-in-out 1.2s infinite;
 }
 
-.container.rockg-alert .rockg-tier-badge:empty {
-  display: none;
-}
-
 /* título: placa roja inclinada (como "EN BREVES") */
 .container.rockg-alert #line1.rockg-line1 {
   display: inline-block;
@@ -673,7 +692,19 @@ body {
   animation: rockgNombre 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s both;
 }
 
-.container.rockg-alert #line2.rockg-line2::before,
+.container.rockg-alert #line2.rockg-line2::before {
+  content: attr(data-t);
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  opacity: 0;
+  text-shadow: none;
+  pointer-events: none;
+  color: rgb(var(--acc-rgb) / 1);
+  -webkit-text-fill-color: rgb(var(--acc-rgb) / 1);
+  animation: rockgGlitchA 3.4s steps(1, end) 1.2s infinite;
+}
+
 .container.rockg-alert #line2.rockg-line2::after {
   content: attr(data-t);
   position: absolute;
@@ -682,15 +713,6 @@ body {
   opacity: 0;
   text-shadow: none;
   pointer-events: none;
-}
-
-.container.rockg-alert #line2.rockg-line2::before {
-  color: rgb(var(--acc-rgb) / 1);
-  -webkit-text-fill-color: rgb(var(--acc-rgb) / 1);
-  animation: rockgGlitchA 3.4s steps(1, end) 1.2s infinite;
-}
-
-.container.rockg-alert #line2.rockg-line2::after {
   color: #ffffff;
   -webkit-text-fill-color: #ffffff;
   animation: rockgGlitchB 3.4s steps(1, end) 1.2s infinite;
@@ -760,10 +782,6 @@ body {
   border-left: 5px solid rgb(var(--acc-rgb) / 1);
   box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.35);
   animation: rockgMensaje 0.5s ease-out 0.85s both;
-}
-
-.container.rockg-alert #custom-message:empty {
-  display: none;
 }
 
 /* ---------- nivel 2+: rayos 3D a los lados ---------- */
@@ -847,11 +865,71 @@ body {
   background: #ffffff;
 }
 
-.container.rockg-alert.rockg-lvl-3 .rockg-frame::before {
-  top: 4px;
-  left: 4px;
-  right: 4px;
-  bottom: 4px;
+.container.rockg-alert.rockg-lvl-3 .rockg-frame {
+  --borde: 4px;
+}
+
+/* ---------- seguidor: tira compacta ----------
+   Es la alerta que más salta, así que ocupa una sola línea arriba al centro. */
+.container.rockg-alert.rockg-alert--follow .rockg-stage {
+  top: 40px;
+  width: fit-content;
+  min-width: 620px;
+  max-width: 1200px;
+}
+
+.container.rockg-alert.rockg-alert--follow .rockg-media,
+.container.rockg-alert.rockg-alert--follow .rockg-hz,
+.container.rockg-alert.rockg-alert--follow .rockg-boltico,
+.container.rockg-alert.rockg-alert--follow .rockg-barcode,
+.container.rockg-alert.rockg-alert--follow .rockg-micro,
+.container.rockg-alert.rockg-alert--follow .rockg-tier-badge,
+.container.rockg-alert.rockg-alert--follow .rockg-brk--br {
+  display: none;
+}
+
+.container.rockg-alert.rockg-alert--follow .rockg-frame {
+  min-height: 0;
+  gap: 0;
+  padding: 18px 46px 18px 34px;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+
+.container.rockg-alert.rockg-alert--follow .rockg-bar {
+  top: 18px;
+}
+
+.container.rockg-alert.rockg-alert--follow .rockg-brk {
+  width: 60px;
+  height: 60px;
+  top: -14px;
+  left: -14px;
+}
+
+.container.rockg-alert.rockg-alert--follow #alert-message {
+  flex-direction: row;
+  align-items: center;
+  gap: 22px;
+}
+
+.container.rockg-alert.rockg-alert--follow .rockg-head {
+  margin: 0;
+}
+
+.container.rockg-alert.rockg-alert--follow #line1.rockg-line1 {
+  flex: none;
+  margin: 0 0 0 4px;
+  padding: 7px 18px 3px 16px;
+  font-size: 30px;
+}
+
+.container.rockg-alert.rockg-alert--follow #line2.rockg-line2 {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 14px 6px 2px;
+  font-size: 66px;
+  text-shadow: 4px 4px 0 rgb(var(--acc-rgb) / 0.85), 0 0 22px rgb(var(--acc-rgb) / 0.45);
 }
 
 /* ---------- animaciones ---------- */
@@ -1083,7 +1161,7 @@ body {
 @keyframes rockgConfeti {
   0% { opacity: 0; transform: translate(0, 0) rotate(0deg) rotateX(0deg); }
   8% { opacity: 1; }
-  100% { opacity: 0.9; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) rotateX(900deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) rotateX(900deg); }
 }
 `;
 
@@ -1132,6 +1210,20 @@ function blindar(css) {
   return out;
 }
 
+// Tamaño general de la tarjeta (1 = diseño original a 1920×1080).
+// 0.72 la deja más discreta para que no tape el directo.
+export const ESCALA = 0.72;
+
+// Multiplica todos los px del CSS por la escala (bordes finos nunca bajan de 1px).
+function escalar(css, f) {
+  return css.replace(/(-?\d*\.?\d+)px/g, (m, n) => {
+    const v = parseFloat(n);
+    let r = Math.round(v * f * 10) / 10;
+    if (Math.abs(v) >= 1 && Math.abs(r) < 1) r = Math.sign(v);
+    return r + 'px';
+  });
+}
+
 export function renderCss() {
-  return blindar(CSS.trim()) + '\n';
+  return blindar(escalar(CSS.trim(), ESCALA)) + '\n';
 }
